@@ -1,29 +1,27 @@
 # User Workflow — BOOK MY SPACE
 
-> **Document Status:** Planned End-to-End User Journeys (Pre-Implementation)
+> **Document Status:** Updated for Implemented Workflows (Phase 06E Stage 2 Live; Stage 3 Admin Maintenance UI Paused)
 
 ---
 
 ## 1. End-to-End Reservation Lifecycle
 
-The primary workflow connects space discovery, conflict checking, permission routing, and QR check-in into a single continuous flow.
-
 ```mermaid
 flowchart TD
-    A["1. Sign In (Supabase Auth)"] --> B["2. Enter Activity, Date/Time & Requirements"]
-    B --> C["3. Search & Filter Campus Spaces"]
-    C --> D{"Space Available?"}
-    D -- Yes --> E["4a. Inspect Space Details & Floor Map"]
-    D -- No --> F["4b. View Smart Alternative Recommendations"]
+    A["1. Sign In / Register (Supabase Auth)"] --> B["2. Discover Spaces (/spaces or /map) with Optional IST Slot Filter"]
+    B --> C["3. Inspect Weekly Monday–Sunday IST Calendar (/spaces/:id)"]
+    C --> D{"Desired Slot Open?"}
+    D -- Yes --> E["4a. Click Open Slot or Request Booking"]
+    D -- No --> F["4b. Inspect Live Verified Alternative Spaces"]
     F --> E
-    E --> G["5. Submit Booking Request (+ Upload Permission Letter if required)"]
-    G --> H{"Approval Required?"}
-    H -- Auto-Approved --> I["7. Booking Confirmed & QR Code Generated"]
-    H -- Authority Review --> J["6. Routed to Faculty / HOD / Principal / Admin"]
-    J --> K{"Approved?"}
+    E --> G["5. Submit Booking (+ Permission Letter if Required)"]
+    G --> H{"Space Booking Policy?"}
+    H -- Direct --> I["6a. Auto-Confirmed (create_booking RPC)"]
+    H -- Approval Required --> J["6b. Pending Approval -> Authority / Admin Queue (/approvals)"]
+    J --> K{"review_booking RPC"}
     K -- Approved --> I
-    K -- Rejected --> L["Notify Requester with Reviewer Remarks"]
-    I --> M["8. Navigate via Campus Map & Complete QR Check-In"]
+    K -- Rejected --> L["Notify Requester with Rejection Reason"]
+    I --> M["7. Track in My Bookings, Cancel if Needed, or Book Again"]
 ```
 
 ---
@@ -32,60 +30,31 @@ flowchart TD
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pending : Request submitted
-    pending --> under_review : Assigned to reviewer(s)
-    pending --> approved : Auto-approval policy
-    pending --> cancelled : Cancelled by requester
-    under_review --> approved : Final approver approves
-    under_review --> rejected : Approver rejects with remarks
-    under_review --> cancelled : Cancelled by requester
-    approved --> completed : QR check-in verified
-    approved --> no_show : Check-in window expires without scan
-    approved --> cancelled : Cancelled before start time
+    [*] --> Confirmed : Direct booking policy
+    [*] --> PendingApproval : Approval Required policy
+    PendingApproval --> Confirmed : Authority / Admin approves (when slot & maintenance clear)
+    PendingApproval --> Rejected : Authority / Admin rejects with mandatory reason
+    PendingApproval --> Cancelled : Requester cancels before start time
+    Confirmed --> Cancelled : Requester cancels before start time
 ```
 
 ---
 
-## 3. Role-Specific Workflows
+## 3. Role-Specific Journeys
 
-### 3.1 Student Workflow (Discovery to Check-In)
-1. **Login:** Student signs in with institutional credentials.
-2. **Search & Filter:** Selects desired activity (e.g., *Club Workshop*, *Group Study*, *Project Demo*), date, time slot, expected headcount, and required amenities (projector, audio, lab PCs).
-3. **Explore Results & Map:** Browses matching spaces, views availability calendars, and checks building/floor location on the Leaflet campus map.
-4. **Handle Unavailability:** If the first-choice room is occupied or under maintenance, reviews recommended alternatives with comparable capacity and amenities.
-5. **Submit Request:** Fills in activity title/purpose and uploads a signed permission letter (PDF/image) if required by the space's policy.
-6. **Track Status:** Monitors approval progress in **My Bookings** (`pending` → `under_review` → `approved` / `rejected`).
-7. **On-Site Check-In:** Presents the generated QR code pass at the venue (or scans/verifies at check-in) to mark the session active.
+### 3.1 Student & Faculty Journey
+1. **Sign In (`/login`, `/signup`):** Authenticate with Supabase Auth (self-registration creates a `'Student'` profile).
+2. **Search & Live Filter (`/`, `/spaces`, `/map`):** Search by room/building, filter by category/capacity/facilities, or specify an IST date + start/end window (`get_spaces_availability_for_window`) to hide occupied and maintenance-blocked rooms.
+3. **Inspect Schedule (`/spaces/:id`):** Navigate Monday–Sunday weeks (`get_space_schedule_range`), see Confirmed, Pending Approval, and Scheduled Maintenance reasons, or check alternative rooms for a custom slot.
+4. **Submit Reservation (`/spaces/:id/book`):** Enter date, start/end times (supports overnight slots crossing midnight), participant count, purpose, optional notes, and upload a validated PDF/JPG/PNG permission letter when required.
+5. **Track & Manage (`/bookings`, `/bookings/:id`, Notification Bell):** Monitor status updates, open signed permission letters, cancel eligible upcoming reservations (`cancel_booking`), or reuse closed/past bookings via **Book Again**.
 
-### 3.2 Faculty Workflow
-1. **Login:** Authenticated with `faculty` role privileges.
-2. **Reserve Academic Spaces:** Books classrooms, lecture halls, or seminar rooms for extra lectures, assessments, or mentoring sessions (eligible for streamlined/auto-approval on designated academic spaces).
-3. **Endorse Student Activities:** Reviews student booking requests that require faculty sponsorship before escalating to an HOD or Principal.
+### 3.2 Authority & Administrator Review (`/approvals`)
+1. **Scoped Queue:** Authorities (`HOD`, `Principal / Registrar`, `Librarian`, `Faculty Coordinator`) review pending bookings routed to their authority; Central `Admin` can filter and review across all signatory categories.
+2. **Permission Letter Inspection:** Opens attached permission letters using short-lived signed URLs (`createSignedUrl`).
+3. **Decision (`review_booking`):** Approves (rechecking slot & maintenance conflicts atomically) or rejects with mandatory rejection reason, generating requester notifications.
 
-### 3.3 HOD (Head of Department) Workflow
-1. **Departmental Queue:** Views incoming booking requests targeting spaces owned by their department (e.g., department labs, seminar rooms, project rooms).
-2. **Review Context:** Inspects requester details, purpose, expected attendees, time slot, and attached permission letter.
-3. **Decision:** Approves (advancing to confirmed or to Principal if multi-tier) or rejects with mandatory remarks.
-4. **Department Holds:** Coordinates with administrators or places maintenance/exam blocks on departmental rooms when needed.
-
-### 3.4 Principal / Registrar Workflow
-1. **Escalated Venue Queue:** Reviews requests for high-impact or institution-wide venues (e.g., Main Auditorium, Conference Hall, inter-college event spaces) after preliminary departmental/faculty endorsement.
-2. **Final Authorization:** Issues final approval (triggering QR generation) or rejection with feedback.
-
-### 3.5 Administrator Workflow
-1. **Space & Building Setup:** Adds/updates campus buildings (including Leaflet coordinates), spaces, capacities, amenities, and approval tiers.
-2. **Maintenance & Overrides:** Schedules maintenance blocks to prevent bookings during repairs or campus holidays, and resolves exceptional scheduling conflicts.
-3. **User & Role Management:** Assigns and audits institutional roles (`student`, `faculty`, `hod`, `principal`, `admin`).
-4. **Analytics & Compliance:** Monitors utilization metrics, peak demand hours, department usage distribution, and no-show rates via Recharts dashboards.
-
----
-
-## 4. Permission & Approval Routing Matrix (Planned)
-
-| Space Type Example | Typical Policy | Permission Letter | Approver Chain |
-|---|---|---|---|
-| Library Discussion Room | Self-service / Student | Optional | `auto` (with daily quota) |
-| Department Classroom | Academic / Club | Optional or Faculty note | `faculty` or `hod` |
-| Computer / Electronics Lab | Technical | Required for non-class use | `hod` |
-| Innovation / Project Room | Project Teams | Mentor endorsement | `faculty` → `hod` |
-| Auditorium / Conference Hall | Major Events | Mandatory signed letter | `hod` → `principal` |
+### 3.3 Central Administrator Console (`/admin`, `/admin/spaces`)
+1. **Analytics (`/admin`):** Reviews aggregate inventory counts, SVG status/outcome charts, and per-space confirmed hours via `admin_get_dashboard_summary` without exposing student PII.
+2. **Space Management (`/admin/spaces`):** Creates/edits spaces, adds reusable facilities, manages `availability_status` and approval rules, and safely soft-deactivates spaces (`is_active = false`).
+3. **Maintenance UI Status:** Dedicated Admin Maintenance Management UI (Phase 06E Stage 3) is paused for a subsequent phase; existing maintenance blocks from the database are already respected by availability RPCs and displayed on student calendars.

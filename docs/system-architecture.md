@@ -1,106 +1,66 @@
 # System Architecture — BOOK MY SPACE
 
-> **Document Status:** Planned Architecture (Pre-Implementation)
+> **Document Status:** Updated for Deployed Architecture (Phase 06E Stage 1 Deployed; Stage 2 Frontend Live)
 
 ---
 
 ## 1. Architectural Overview
 
-**BOOK MY SPACE** is planned as a modern Single-Page Application (SPA) backed by **Supabase** (Backend-as-a-Service on PostgreSQL). The architecture separates presentation, client-side state/service abstractions, and database-enforced security so that access control and booking conflict guarantees remain reliable regardless of client state.
+**BOOK MY SPACE** is a Single-Page Application (**React 19 + TypeScript + Vite + Tailwind CSS v4**) backed directly by **Supabase** (PostgreSQL, Auth, PostgREST, Storage, and `SECURITY DEFINER` RPCs). No separate Node/Express server exists; authorization, slot serialization, and conflict prevention live inside PostgreSQL.
 
 ```mermaid
 flowchart LR
-    U["Campus Users (Student, Faculty, HOD, Principal, Admin)"] --> FE["React + TypeScript SPA (Vite + Tailwind + shadcn/ui)"]
-    FE --> MAP["Leaflet Interactive Campus Map"]
-    FE --> CHARTS["Recharts Analytics"]
-    FE --> SB["Supabase Client SDK"]
-    SB --> AUTH["Supabase Auth (JWT + Role Claims)"]
-    SB --> DB["PostgreSQL + Row-Level Security (RLS)"]
-    SB --> STORAGE["Supabase Storage (Permission Letters & Space Photos)"]
-    SB --> EDGE["Supabase Edge Functions / DB Functions (Conflict Checks, QR Verification, Recommendations)"]
-    HOST["Vercel Hosting & CDN"] -. serves .-> FE
+    U["Campus Users (Student, Faculty, Authorities, Admin)"] --> FE["React 19 + TypeScript SPA (Vite + Tailwind CSS v4)"]
+    FE --> MAP["Leaflet + Esri World Imagery Campus Map"]
+    FE --> CHARTS["Lightweight SVG Analytics & Weekly IST Calendar"]
+    FE --> SB["Supabase Client SDK (@supabase/supabase-js)"]
+    SB --> AUTH["Supabase Auth (JWT + Profiles Trigger)"]
+    SB --> DB["PostgreSQL + RLS + GiST Overlap Exclusion"]
+    SB --> RPC["Hardened SECURITY DEFINER RPCs (Bookings, Approvals, Schedules, Admin)"]
+    SB --> STORAGE["Supabase Storage (Private permission-letters + Signed URLs)"]
 ```
 
 ---
 
 ## 2. Technology Stack & Responsibilities
 
-| Layer | Planned Technology | Architectural Role |
+| Layer | Technology | Role |
 |---|---|---|
-| **UI Framework** | React + TypeScript | Type-safe component architecture and client-side routing. |
-| **Build & Bundling** | Vite | Fast local HMR development and optimized production static bundles. |
-| **Styling & UI Kit** | Tailwind CSS + shadcn/ui + Lucide React | Accessible, consistent design system and responsive layout primitives. |
-| **Mapping** | Leaflet | Campus building footprints, room markers, and wayfinding overlays. |
-| **Visualization** | Recharts | Utilization charts, category breakdowns, and booking trend graphs. |
-| **Authentication** | Supabase Auth | Email/institutional login, session persistence, and JWT issuance. |
-| **Database & API** | Supabase PostgreSQL + PostgREST | Relational data storage, auto-generated REST endpoints, and RLS enforcement. |
-| **Business Logic** | PostgreSQL Functions / Triggers & Edge Functions | Atomic overlap prevention, multi-tier approval state transitions, QR token validation, and recommendation queries. |
-| **Object Storage** | Supabase Storage | Private bucket for signed permission letters; public/signed bucket for space thumbnails and campus maps. |
-| **Deployment** | Vercel | Static SPA deployment, preview branches, and environment configuration. |
+| **UI & Routing** | React 19, TypeScript, React Router v7 | Typed route views, role guards (`ProtectedRoute`, `AuthorityRoute`, `AdminRoute`). |
+| **Build & Styling** | Vite 8, Tailwind CSS v4, Lucide React | Design tokens (`#172554`, `#3B82F6`, `#F8FAFC`), responsive layout, SVG visuals. |
+| **Mapping** | Leaflet + React Leaflet | Lazy-loaded satellite map with verified RCCIIT campus coordinates. |
+| **Auth & Profiles** | Supabase Auth | Email/password JWT auth, automatic `'Student'` profile provisioning via trigger. |
+| **Database & RPCs** | Supabase PostgreSQL | Relational tables, `Asia/Kolkata` `tsrange` overlap exclusion, atomic transactional RPCs. |
+| **File Storage** | Supabase Storage | Private `permission-letters` bucket with owner/authority RLS and short-lived signed URLs. |
 
 ---
 
-## 3. Planned Frontend Module Structure
-
-The `src/` directory is organized by responsibility to keep UI components decoupled from Supabase transport details:
+## 3. Frontend Module Structure
 
 | Directory | Responsibility |
 |---|---|
-| `src/assets/` | Static images, logos, and bundled SVG assets. |
-| `src/components/` | Reusable UI primitives (`shadcn/ui` wrappers) and domain components (space cards, booking modal, QR badge, map markers). |
-| `src/pages/` | Top-level route views (Explore, Space Detail, My Bookings, Approvals Queue, Campus Map, Admin Dashboard). |
-| `src/layouts/` | Shared page shells (public/auth layout, authenticated sidebar/header shell, admin layout). |
-| `src/hooks/` | Custom React hooks (`useSpaces`, `useAvailability`, `useBookings`, `useApprovals`, `useRole`). |
-| `src/context/` | React context providers (Auth/Session context, Campus filter/UI context). |
-| `src/services/` | Typed service wrappers around the Supabase SDK (`spaceService`, `bookingService`, `approvalService`, `storageService`). |
-| `src/types/` | TypeScript interfaces, enums, and generated Supabase database types. |
-| `src/utils/` | Date/time-slot calculation, QR payload helpers, validation schemas, and formatting utilities. |
-| `src/data/` | Static lookup constants (space categories, amenity definitions, role metadata). |
-| `src/styles/` | Global CSS entry points and Tailwind theme tokens. |
+| `frontend/src/components/ui/` | Base primitives (`Button`, `PageHeader`, `StatCard`, `StatusBadge`, `LoadingState`, `EmptyState`, `SearchBar`). |
+| `frontend/src/components/common/` | Domain cards, modals, `NotificationBell`, `SpaceWeeklyCalendar`, `SpaceAvailabilityPanel`, `PermissionLetterAction`. |
+| `frontend/src/components/auth/` | `ProtectedRoute`, `AuthorityRoute`, and `AdminRoute` route guards. |
+| `frontend/src/components/map/` | Lazy-loaded `CampusLeafletMap`. |
+| `frontend/src/pages/` | Route views (`HomePage`, `SpacesPage`, `SpaceDetailsPage`, `BookingFormPage`, `BookingsPage`, `BookingDetailsPage`, `CampusMapPage`, `ApprovalsPage`, `AdminDashboardPage`, `AdminSpacesPage`, `ProfilePage`, `LoginPage`, `SignupPage`). |
+| `frontend/src/services/` | Typed wrappers over Supabase Auth, Storage, and RPCs (`bookingService`, `spaceService`, `adminSpaceService`, `attachmentService`, `notificationService`, `profileService`). |
+| `frontend/src/hooks/` | `useSpaceAvailability`, `useSpacesWindowAvailability`, `usePermissionLetterViewer`. |
+| `frontend/src/utils/` | `Asia/Kolkata` calendar math, overnight interval resolution, validation, filtering, and map grouping. |
 
 ---
 
-## 4. Security & Access Control Architecture
+## 4. Security & Conflict Prevention Architecture
 
-Security is designed around **defense in depth** rather than frontend-only route guards:
-
-1. **Authentication (Supabase Auth):** Every authenticated request carries a signed JWT identifying the user (`auth.uid()`).
-2. **Role-Based Access Control (RBAC):** User roles (`student`, `faculty`, `hod`, `principal`, `admin`) are stored in the `profiles` table and evaluated inside PostgreSQL **Row-Level Security (RLS)** policies.
-3. **RLS Policy Boundaries (Planned):**
-   - `spaces` & `buildings`: Readable by all authenticated campus users; writable only by `admin` (and optionally `hod` for assigned departmental spaces).
-   - `bookings`: Users can read and create their own bookings; approvers (`faculty`, `hod`, `principal`) can read/act on bookings routed to their scope; `admin` has full oversight.
-   - `booking_documents` / Storage objects: Permission letters are stored in a private Supabase Storage bucket and accessed via time-limited signed URLs restricted to the requester, assigned approvers, and admins.
-4. **Booking Integrity:** Overlapping booking prevention will be enforced in PostgreSQL (e.g., exclusion constraints or transactional RPC checks) rather than relying solely on client-side checks.
+1. **Deny-by-Default RLS:** Client writes to `bookings`, `approval_history`, `notifications`, and `space_maintenance_windows` are blocked; state changes execute exclusively through `SECURITY DEFINER` RPCs with `SET search_path = ''`.
+2. **Slot Serialization:** `create_booking` and `review_booking` lock the target `public.spaces` row `FOR SHARE`, validate `Asia/Kolkata` future bounds, check `space_maintenance_windows`, and rely on PostgreSQL GiST exclusion constraints to guarantee zero double-bookings.
+3. **Privacy-Preserving Availability:** `get_space_schedule_range` and `get_spaces_availability_for_window` never return other users' identities, emails, notes, or attachment paths, and return `NULL` for maintenance `window_id` to non-Admin users.
+4. **Private Permission Letters:** Uploaded files undergo client MIME/extension/magic-byte checks before Storage upload, are cleaned up on booking RPC failure, and are opened strictly via short-lived signed URLs (`attachmentService.ts`).
 
 ---
 
-## 5. Key Subsystems
+## 5. Planned vs. Excluded Scope
 
-### 5.1 Conflict-Free Reservation Engine
-- Time slots are validated against both existing `approved` reservations and active `maintenance_blocks`.
-- When a booking transitions to `approved`, an atomic PostgreSQL check guarantees no overlapping approved booking exists for the same `space_id`.
-
-### 5.2 Multi-Tier Approval Router
-- Each space specifies an `approval_workflow` configuration (e.g., `auto`, `faculty`, `hod`, `hod_then_principal`, `admin`).
-- Approval actions are recorded in an append-only `approval_logs` table for full auditability.
-
-### 5.3 Smart Recommendation Engine
-- When a space query returns conflicts for a requested `[start_time, end_time]`, a recommendation query ranks available alternatives using:
-  - Availability in the exact requested time window (hard filter)
-  - Capacity fit (at least requested capacity, minimizing excess waste)
-  - Matching category and required amenities
-  - Building proximity
-
-### 5.4 QR Check-In Subsystem
-- On approval, a unique `qr_token` (signed/unguessable UUID or HMAC token) is associated with the booking.
-- Authorized staff or kiosk scanners validate the token within the valid check-in window, transitioning `checked_in_at` and updating booking attendance status.
-
----
-
-## 6. Deployment & Environment Model
-
-- **Environments:** Local Development (`Vite` + local or dev Supabase project) → Preview (`Vercel` PR previews) → Production (`Vercel` + production Supabase project).
-- **Environment Variables (Planned):**
-  - `VITE_SUPABASE_URL` — Supabase project URL.
-  - `VITE_SUPABASE_ANON_KEY` — Public anon key (safe for client use when RLS is enforced).
-  - Secret service-role keys must **never** be exposed to the Vite frontend bundle.
+- **Paused:** Phase 06E Stage 3 Admin Maintenance Management UI (`/admin/maintenance`).
+- **Future Work:** Automated no-show detection and slot reclamation.
+- **Excluded:** QR check-in is not part of the system architecture.

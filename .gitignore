@@ -18,8 +18,8 @@ build/
 
 # Supabase local state & temporary files
 .supabase/
-supabase/.branches/
-supabase/.temp/
+backend/supabase/.branches/
+backend/supabase/.temp/
 
 # Debug & runtime logs
 logs/

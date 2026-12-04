@@ -5,235 +5,219 @@
 **Smart Campus Space Discovery & Reservation System**
 
 > [!NOTE]
-> **Project Status:** 🚧 **Planning & Early Setup Phase** — Repository structure and architecture documentation are in place. Application source code and database migrations are not yet implemented.
+> **Project Status:** Live full-stack campus platform connected to **Supabase** (`Asia/Kolkata` / IST scheduling). **Phase 06E Stage 1** (database maintenance & multi-day schedule RPCs) is deployed, **Phase 06E Stage 2** (weekly availability calendar, live slot discovery, live alternatives & overnight support) is implemented and browser-verified, **Phase 06E Stage 3** (Admin Maintenance Management UI) is paused/not implemented yet, no-show detection is planned for a future phase, and QR check-in is explicitly excluded from project scope.
 
 ---
 
-## 📖 Project Overview
+## 📖 Introduction
 
-**BOOK MY SPACE** is a planned centralized campus space discovery and reservation platform designed to simplify how students, faculty members, and institutional authorities find, reserve, approve, and manage shared campus spaces.
+**BOOK MY SPACE** is a centralized campus space discovery and reservation platform built to simplify how students, faculty members, institutional authorities, and campus administrators find, reserve, approve, and oversee shared campus infrastructure.
 
-From classrooms and technical laboratories to auditoriums, seminar halls, libraries, and student activity rooms, the platform is designed to make campus facility discovery and booking transparent, conflict-free, and accessible across all buildings.
-
-**One Campus. Multiple Spaces. One Platform.**
+From lecture halls and computer laboratories to auditoriums, library study zones, and club activity rooms, BOOK MY SPACE replaces manual registers and scattered emails with live `Asia/Kolkata` (`IST`) availability schedules, PostgreSQL-enforced double-booking protection, private permission-letter storage, and an interactive satellite campus map.
 
 ---
 
-## 📌 Problem Statement
+## ✨ Feature Overview
 
-Educational institutions frequently struggle to manage and utilize campus infrastructure efficiently. Students, faculty, and staff often face recurring bottlenecks:
+### 🔍 Smart Space Discovery & Live Slot Filtering
+- Search spaces by name, space code, or building, and filter by category, availability status, minimum capacity, and required facilities.
+- Filter live availability across all active campus spaces for a chosen date, start time, duration preset (or custom end time), and overnight window via `get_spaces_availability_for_window`, automatically excluding spaces blocked by existing bookings or scheduled maintenance.
+- Past-slot detection prevents selecting windows that have already elapsed in `Asia/Kolkata` time.
 
-- Difficulty finding vacant classrooms or suitable rooms for study sessions, club events, and workshops.
-- No centralized view of real-time space availability across campus buildings.
-- Manual, paper-based permission and approval workflows across multiple authorities.
-- Risk of double-bookings, scheduling conflicts, and underutilized rooms.
-- Lack of clear building/floor navigation or attendance verification for reserved spaces.
+### 📅 Weekly Availability Calendar & Multi-Day View
+- Interactive **Monday–Sunday (`Asia/Kolkata`)** hourly matrix and day breakdown on every Space Details page via the bounded `get_space_schedule_range` RPC (max 32 days per request).
+- Distinct status indicators for **Available**, **Confirmed**, **Pending Approval**, **Scheduled Maintenance** (preserving maintenance reasons while masking internal window IDs for non-Admin users), and **Past** hours, with Today highlighted.
+- Click any open future slot to prefill the reservation form.
 
-**BOOK MY SPACE** aims to replace fragmented manual processes with a single unified digital platform.
+### 📝 Conflict-Free Booking & Overnight Support
+- Supports **Direct** (auto-confirmed) spaces and **Approval Required** spaces with single-day and overnight (crossing midnight) time windows.
+- Enforces atomic overlap prevention in PostgreSQL (`tsrange` half-open intervals + GiST exclusion constraint + row locks on `public.spaces`), preventing overlapping `Confirmed`, `Pending Approval`, or maintenance intervals.
+- **Book Again** prefill from closed/past reservations sanitizes sensitive metadata and resets dates safely.
 
----
+### 🎯 Live Alternative Space Recommendations
+- Evaluates candidate alternatives against essential capacity and facility requirements, verifies open availability against live bookings/maintenance for the exact window, and explains partial matches transparently.
 
-## 💡 Proposed Solution
+### 🔐 Role-Based Approvals & Permission Letters
+- Supports `Student`, `Faculty`, `HOD`, `Principal / Registrar`, `Librarian`, `Faculty Coordinator`, and Central `Admin` roles.
+- Mandatory PDF/JPG/PNG permission-letter validation (extension, magic-byte inspection, 5 MB limit) uploaded to a private `permission-letters` Supabase Storage bucket and viewed strictly via short-lived signed URLs.
+- Central Administrator review queue (`/approvals`) with signatory category filtering, approval remarks, and mandatory rejection reasons.
 
-**BOOK MY SPACE** will provide a web-based platform where authorized campus members can:
-
-- Search and filter campus spaces by category, capacity, building, equipment, and availability.
-- Inspect space details, floor locations, and time-slot calendars before requesting a booking.
-- Submit reservation requests with automated conflict checking and optional permission document uploads.
-- Route requests through role-based approval chains (e.g., Faculty, HOD, Principal/Registrar, Administrator).
-- Receive QR-coded booking confirmations for quick on-site check-in and utilization tracking.
-
----
-
-## ✨ Key Planned Features
-
-### 🔍 Smart Space Discovery
-- Search campus spaces by keyword, building, or activity type.
-- Filter by space category, seating capacity, and available facilities (projector, audio, lab equipment, AC, etc.).
-- View detailed space profiles, rules, and live availability status.
-
-### 📅 Booking & Reservation
-- Select dates and time slots via an interactive availability calendar.
-- Automatic conflict detection to prevent overlapping reservations.
-- Manage upcoming, pending, approved, and past booking requests.
-
-### 🔐 Permission & Approval Management
-- Multi-tier, role-based approval workflows based on space sensitivity and user role.
-- Upload signed permission letters or supporting event documents where required.
-- Transparent status tracking (`Pending`, `Approved`, `Rejected`, `Cancelled`) with reviewer remarks.
+### 🔔 In-App Notifications & Profile Management
+- Real-time-compatible owner notification bell backed by persistent database notifications (`mark_notification_read` / `mark_all_notifications_read` RPCs).
+- Self-service `/profile` page allowing updates to display name, department, and institutional ID while keeping email and role protected by column-level/RLS controls.
 
 ### 🗺️ Interactive Campus Map
-- Explore campus buildings and locate classrooms, laboratories, and event venues.
-- View building, wing, and floor metadata.
-- Guide users to their reserved space.
+- Lazy-loaded **Leaflet + React Leaflet** satellite map (`Esri World Imagery` with attribution) centered on RCCIIT verified campus coordinates.
+- Groups spaces by building and floor with availability status indicators and Admin inactive-space toggle visibility.
 
-### 🤖 Smart Space Recommendations
-- Suggest alternative available spaces when a preferred room is already booked.
-- Match recommendations to required capacity, facilities, and activity type.
-
-### 📱 QR-Based Check-In
-- Generate unique QR codes for approved bookings.
-- Verify reservations at check-in time and track attendance vs. no-shows.
-
-### 📊 Administrative Dashboard
-- Manage campus buildings, spaces, amenities, and maintenance blocks.
-- Monitor incoming booking requests and override/resolve conflicts.
-- View space utilization analytics and peak-usage reports.
+### 📊 Admin Dashboard & Space Inventory Management
+- Central Administrator console (`/admin`) backed by `admin_get_dashboard_summary` (aggregate metrics only; zero student PII), featuring KPI cards, SVG inventory & booking outcome charts, and per-space utilization bars.
+- Space Inventory directory (`/admin/spaces`) supporting space creation, editing, reusable facility catalog creation, soft activation/deactivation (never physical deletion), and `CAPACITY_REDUCTION_CONFLICT` protection.
 
 ---
 
-## 🏢 Supported Campus Spaces
+## 👥 User Workflows
 
-| Category | Examples |
-|---|---|
-| **Academic** | Classrooms, Lecture Halls, Seminar Rooms |
-| **Study** | Library Zones, Reading Rooms, Group Discussion Rooms |
-| **Events** | Auditoriums, Conference Halls, Open-Air Amphitheaters |
-| **Activities** | Dance Rooms, Music Rooms, Club & Cultural Spaces |
-| **Technical** | Computer Labs, Electronics Labs, Workshop Bays |
-| **Projects** | Innovation Rooms, Makerspaces, Project Development Spaces |
+### Student & Faculty Workflow
+1. **Sign In / Register (`/login`, `/signup`)** — Self-signup provisions a `'Student'` profile cleanly via database trigger (`handle_new_user`).
+2. **Discover (`/`, `/spaces`, `/map`)** — Browse broad categories, filter by capacity/facilities/live IST slot window, or explore buildings on the campus map.
+3. **Inspect Schedule (`/spaces/:id`)** — Check the Monday–Sunday availability calendar, inspect maintenance reasons or occupied slots, or verify live alternatives.
+4. **Reserve (`/spaces/:id/book`)** — Pick date and start/end times (including overnight slots), enter participants and purpose, upload a signed permission letter if required, and submit via `create_booking`.
+5. **Track & Manage (`/bookings`, `/bookings/:id`)** — View status (`Confirmed`, `Pending Approval`, `Rejected`, `Cancelled`), inspect approval history, open signed permission letters, cancel eligible upcoming bookings, or trigger **Book Again**.
 
----
-
-## 👥 User Roles
-
-| Role | Planned Responsibilities |
-|---|---|
-| **Student** | Discover spaces, view availability, submit booking requests, upload permission letters, and check in with QR codes. |
-| **Faculty** | Reserve academic/event spaces and endorse or manage student academic activity requests. |
-| **HOD (Head of Department)** | Manage departmental spaces and review/approve department-level booking requests. |
-| **Principal / Registrar** | Review and approve high-level or campus-wide institutional venue requests (e.g., auditoriums, major events). |
-| **Administrator** | Manage campus-wide spaces, user roles, system policies, maintenance schedules, and utilization analytics. |
+### Administrator & Authority Workflow
+1. **Review Approvals (`/approvals`)** — Inspect pending requests, verify uploaded permission letters via short-lived signed URLs, and approve or reject with mandatory reason via `review_booking`.
+2. **Monitor Analytics (`/admin`)** — Review aggregate inventory status, booking throughput, outcome distributions, and per-space confirmed hours.
+3. **Manage Spaces (`/admin/spaces`)** — Add/edit spaces, assign facility tags, update capacity (safeguarded against active bookings requiring higher capacity), and toggle `is_active` without disturbing booking history.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Planned Technology |
+| Layer | Technology |
 |---|---|
-| **Frontend** | React, TypeScript |
-| **Build Tool** | Vite |
-| **Styling** | Tailwind CSS |
-| **UI Components** | shadcn/ui |
-| **Icons** | Lucide React |
-| **Backend & BaaS** | Supabase |
-| **Database** | PostgreSQL (via Supabase) |
-| **Authentication** | Supabase Auth |
-| **File Storage** | Supabase Storage (permission letters & space images) |
-| **Campus Map** | Leaflet |
-| **Data Visualization** | Recharts |
-| **Deployment** | Vercel |
+| **Frontend** | React 19, TypeScript, Vite |
+| **Styling & Icons** | Tailwind CSS v4, Lucide React, lightweight inline SVG charts/illustrations |
+| **Routing** | React Router v7 |
+| **Campus Map** | Leaflet, React Leaflet (Esri World Imagery tiles) |
+| **Backend & Database** | Supabase PostgreSQL, PostgREST, hardened `SECURITY DEFINER` RPCs |
+| **Authentication** | Supabase Auth (Email/Password JWT sessions + `profiles` sync) |
+| **File Storage** | Supabase Storage (private `permission-letters` bucket + signed URLs) |
+| **Testing** | Node built-in test runner (`node --test`), Supabase migration verification scripts |
 
 ---
 
-## ⚙️ Application Workflow
-
-1. **Authenticate** — User signs in with institutional credentials via Supabase Auth.
-2. **Define Need** — User selects an activity type, date/time window, and space requirements.
-3. **Discover Spaces** — User searches and filters matching campus spaces and checks slot availability.
-4. **Select or Review Alternatives** — User picks an available space (or reviews smart recommendations if unavailable).
-5. **Submit Request** — User submits the booking request and uploads any required permission documents.
-6. **Authority Review** — The system routes the request to the designated approver(s) (Faculty / HOD / Principal / Admin).
-7. **Confirmation & QR Generation** — Upon approval, the booking is confirmed and a unique QR code is generated.
-8. **Locate & Check In** — User locates the venue via the campus map and checks in on-site via QR verification.
-
----
-
-## 📂 Project Structure & Documentation
+## 🏗️ Architecture & Project Structure
 
 ```text
 book-my-space/
-├── public/
-│   ├── images/          # Campus, building, and space images
-│   └── icons/           # App icons and map markers
-├── src/
-│   ├── assets/          # Bundled static assets
-│   ├── components/      # Reusable UI and feature components
-│   ├── pages/           # Route-level page views
-│   ├── layouts/         # Role-based and shared page layouts
-│   ├── hooks/           # Custom React hooks
-│   ├── context/         # Auth and global state contexts
-│   ├── services/        # Supabase API and domain service modules
-│   ├── utils/           # Formatting, date/slot, and validation helpers
-│   ├── types/           # TypeScript interfaces and database types
-│   ├── data/            # Static seed/reference constants
-│   └── styles/          # Global Tailwind and theme styles
-├── supabase/
-│   ├── migrations/      # PostgreSQL schema and RLS migrations
-│   └── seed/            # Initial campus space and role seed scripts
-└── docs/                # Architecture and design documentation
+├── backend/
+│   ├── README.md
+│   └── supabase/
+│       ├── DEPLOYMENT_GUIDE.md
+│       ├── STORAGE_POLICIES_SETUP.md
+│       ├── migrations/            # 11 sequential forward-only PostgreSQL migrations
+│       ├── seed/                  # Initial spaces & facilities seed data
+│       └── tests/                 # Backend SQL/RPC live verification scripts
+├── docs/                          # Architecture, database design, workflow & overview docs
+├── frontend/
+│   ├── .env.example               # Placeholder VITE_SUPABASE_* environment template
+│   ├── src/
+│   │   ├── components/            # UI primitives (ui/), domain widgets (common/), auth guards, map
+│   │   ├── context/               # AuthContext, NotificationContext
+│   │   ├── data/                  # RCCIIT map config, booking policies, category constants
+│   │   ├── hooks/                 # useSpaceAvailability, useSpacesWindowAvailability, usePermissionLetterViewer
+│   │   ├── layouts/               # MainLayout (navigation, notifications, IST footer)
+│   │   ├── pages/                 # Route views (Home, Spaces, SpaceDetails, BookingForm, Bookings, Map, Approvals, Admin)
+│   │   ├── services/              # Typed Supabase RPC & Storage client modules
+│   │   ├── styles/                # Tailwind CSS v4 theme tokens & utilities
+│   │   ├── types/                 # TypeScript domain contracts
+│   │   └── utils/                 # IST calendar math, availability conflict logic, validators, filters
+│   └── tests/                     # 62 automated frontend/SQL-invariant tests
+└── README.md
 ```
 
-### 📚 Documentation
+---
 
-- [Project Overview](docs/project-overview.md) — Goals, scope, stakeholders, and functional requirements.
-- [System Architecture](docs/system-architecture.md) — Frontend, Supabase backend, security, and integration architecture.
-- [Database Design](docs/database-design.md) — Planned PostgreSQL schema, relationships, constraints, and RLS policies.
-- [User Workflow](docs/user-workflow.md) — End-to-end journeys for students, faculty, approvers, and administrators.
+## 🗄️ Database Overview
+
+The PostgreSQL schema in `backend/supabase/migrations/` is deployed via 11 sequential forward-only migrations:
+
+| Core Tables | Purpose |
+|---|---|
+| `public.profiles` | Institutional identity, department, ID, and protected `role` |
+| `public.spaces` | Rooms/venues, categories, capacity, floor/building, approval rules, `is_active` |
+| `public.facilities` & `public.space_facilities` | Reusable amenity catalog and many-to-many mapping |
+| `public.bookings` | Reservations in `Asia/Kolkata` wall-clock time with generated `slot_range tsrange` & GiST overlap exclusion |
+| `public.approval_history` | Append-only audit log of review decisions |
+| `public.booking_attachments` | Metadata linking private permission-letter storage objects to bookings |
+| `public.notifications` | Owner-scoped persistent booking and review status alerts |
+| `public.space_maintenance_windows` | Admin-scheduled maintenance intervals (`tsrange`) with GiST overlap exclusion (Phase 06E Stage 1) |
+
+See [docs/database-design.md](docs/database-design.md) and [backend/README.md](backend/README.md) for full table and RPC details.
 
 ---
 
-## 🚀 Development Roadmap
+## 🔐 Security & Permission Model
 
-- [x] Project concept & problem definition
-- [x] Initial repository & documentation structure
-- [ ] Frontend scaffolding (React + TypeScript + Vite + Tailwind CSS + shadcn/ui)
-- [ ] Supabase project setup, schema migrations & Row-Level Security (RLS)
-- [ ] User authentication & role-based access control
-- [ ] Campus space discovery & advanced filtering
-- [ ] Availability calendar & conflict-free slot engine
-- [ ] Booking request & permission document upload (Supabase Storage)
-- [ ] Multi-tier approval workflow (Faculty / HOD / Principal / Admin)
-- [ ] Interactive campus map integration (Leaflet)
-- [ ] Smart alternative space recommendations
-- [ ] QR code generation & check-in verification
-- [ ] Administrative dashboard & utilization analytics (Recharts)
-- [ ] Automated testing & production deployment (Vercel)
+- **Row-Level Security (RLS) & Column Grants:** Every table enables RLS; client writes to `bookings`, `approval_history`, `notifications`, and `space_maintenance_windows` are revoked or restricted so state transitions run strictly through hardened `SECURITY DEFINER` RPCs (`SET search_path = ''`).
+- **Role Isolation:** Only `'Admin'` profiles can access `/admin` and `/admin/spaces` or execute `admin_*` RPCs. Approval authorities (`HOD`, `Principal / Registrar`, `Librarian`, `Faculty Coordinator`, `Admin`) access `/approvals`.
+- **Privacy-Safe Availability:** `get_space_schedule_range` and `get_spaces_availability_for_window` expose slot occupancy and maintenance reasons without leaking other students' names, emails, notes, or attachment paths. Non-Admin callers receive `NULL` for maintenance `window_id`.
+- **Private Storage Signed URLs:** Permission letters live in a private `permission-letters` bucket with magic-byte verification and strict `<user-uuid>/<random-uuid>.<ext>` paths, served only via short-lived signed URLs after ownership/authority authorization.
 
 ---
 
-## 💻 Installation & Setup (Provisional)
+## ⚙️ Availability & Conflict Prevention
 
-> [!IMPORTANT]
-> **Provisional Instructions:** The application source code (`package.json`, Vite configuration, and Supabase migrations) has not been scaffolded yet. The commands below outline the planned local setup workflow once implementation begins.
+1. **Campus Timezone (`Asia/Kolkata` / IST):** All calendar date rollovers (`18:30:00Z` UTC = `00:00:00 IST`), past-slot checks, weekly Monday–Sunday grids, and booking intervals align consistently with campus wall-clock time.
+2. **Overnight Slots:** End times earlier than start times automatically span midnight onto the next calendar day in both UI availability checks (`getTimeIntervalMs`) and PostgreSQL `slot_range`.
+3. **Database Serialization:** `create_booking` and `review_booking` lock `public.spaces` `FOR SHARE` and validate against both active bookings (`Confirmed`, `Pending Approval`) and active `space_maintenance_windows` before writing.
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/koel14-code/book-my-space.git
-cd book-my-space
+---
 
-# 2. Install dependencies (once package.json is initialized)
+## 🚀 Setup & Local Development
+
+### 1. Prerequisites
+- Node.js 20+ and npm
+- A Supabase project (run migrations in order from `backend/supabase/migrations/` and seed via `backend/supabase/seed/001_spaces_and_facilities.sql`; see [backend/supabase/DEPLOYMENT_GUIDE.md](backend/supabase/DEPLOYMENT_GUIDE.md) and [backend/supabase/STORAGE_POLICIES_SETUP.md](backend/supabase/STORAGE_POLICIES_SETUP.md))
+
+### 2. Environment Configuration
+Copy `frontend/.env.example` to `frontend/.env.local` and supply your project's public values (never commit `.env.local` or secret keys):
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.local
+```
+
+Required variables in `frontend/.env.local`:
+```env
+VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+```
+
+### 3. Run Locally & Verify
+```powershell
+cd frontend
 npm install
-
-# 3. Configure environment variables (once .env.example is added)
-cp .env.example .env.local
-# Populate VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
-
-# 4. Start the local development server
 npm run dev
 ```
 
----
-
-## 🔮 Future Enhancements
-
-- AI-assisted space recommendations based on historical booking patterns and group profiles.
-- Automated booking expiration and slot release for unconfirmed check-ins (no-shows).
-- Real-time campus occupancy updates via Supabase Realtime subscriptions.
-- Institutional academic timetable synchronization to auto-block scheduled class hours.
-- Maintenance issue and facility damage reporting directly from space pages.
-- Progressive Web App (PWA) / mobile-friendly campus wayfinding.
+Run automated tests, TypeScript checks, and production build:
+```powershell
+cd frontend
+node --test tests/*.test.mjs
+npm run typecheck
+npm run build
+```
 
 ---
 
-## 👩‍💻 Project Status
+## 📸 Screenshots
 
-🚧 **Currently Under Development (Planning & Foundation Stage)**
+> [!TIP]
+> Add rendered application screenshots inside `docs/screenshots/` and link them below once captured.
 
-The repository is currently initialized with the directory layout and technical design documentation. Core frontend modules and Supabase backend schemas will be added incrementally according to the roadmap above.
+| View | Preview |
+|---|---|
+| **Discovery Home & Quick Search (`/`)** | _Screenshot placeholder — `docs/screenshots/home-dashboard.png`_ |
+| **Spaces Directory & Live Slot Filter (`/spaces`)** | _Screenshot placeholder — `docs/screenshots/spaces-discovery.png`_ |
+| **Weekly Availability Calendar (`/spaces/:id`)** | _Screenshot placeholder — `docs/screenshots/weekly-calendar.png`_ |
+| **Interactive Campus Map (`/map`)** | _Screenshot placeholder — `docs/screenshots/campus-map.png`_ |
+| **Admin Analytics Dashboard (`/admin`)** | _Screenshot placeholder — `docs/screenshots/admin-dashboard.png`_ |
 
 ---
 
-## 📄 License
+## 🗺️ Current Development Status & Roadmap
 
-Planned under the **MIT License** (a `LICENSE` file will be added to the repository root).
+- [x] Core frontend architecture, design system & full UI/UX polish (`frontend/`)
+- [x] Supabase Auth, profile provisioning & role-based route protection (`/login`, `/signup`, `/profile`)
+- [x] Live space directory, details, booking submission & cancellation (`create_booking`, `cancel_booking`)
+- [x] Authority & Central Admin approval queue + private permission-letter signed viewing (`review_booking`, Storage RLS)
+- [x] Persistent in-app notifications (`NotificationBell`, read-marking RPCs)
+- [x] Admin analytics dashboard (`/admin`) & space inventory management (`/admin/spaces`)
+- [x] Interactive Leaflet campus map (`/map`)
+- [x] **Phase 06E Stage 1 (Deployed):** Maintenance schema, privacy-safe multi-day/batch schedule RPCs, and booking/review maintenance locks (`20261205120000_availability_calendar_maintenance.sql`)
+- [x] **Phase 06E Stage 2 (Implemented & Browser-Verified):** Weekly Monday–Sunday IST calendar, live window discovery filtering, live alternative recommendations, overnight consistency, and manual date-input hardening
+- [ ] **Phase 06E Stage 3 (Paused / Not Implemented Yet):** Admin Maintenance Management UI (`/admin/maintenance` two-step conflict preview, confirmation, and cancellation interface)
+- [ ] **Future Phase:** Automated no-show detection & unused-slot release
+- [ ] **Out of Scope:** QR check-in is explicitly excluded from the project scope
