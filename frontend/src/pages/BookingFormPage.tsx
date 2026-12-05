@@ -1439,7 +1439,7 @@ export function BookingFormPage() {
         </form>
 
         {/* Right Sidebar: Selected Space Summary, Policy & Daily Availability */}
-        <aside className="space-y-6 lg:col-span-4">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <section className="space-y-4 rounded-panel border border-border bg-white p-6 shadow-card">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">

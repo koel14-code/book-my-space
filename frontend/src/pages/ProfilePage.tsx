@@ -168,8 +168,9 @@ export function ProfilePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       <PageHeader
+        tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50 px-3 py-1 text-caption font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
             <User className="h-3.5 w-3.5" aria-hidden="true" />
             Account Profile
           </span>
@@ -177,8 +178,8 @@ export function ProfilePage() {
         title={profile.fullName}
         description="View your verified institutional role and keep your personal contact and academic details up to date."
         actions={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50/80 px-3.5 py-1.5 text-caption font-semibold text-navy">
-            <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-white/25 bg-white/12 px-3.5 py-1.5 text-caption font-semibold text-white backdrop-blur-xs">
+            <ShieldCheck className="h-4 w-4 text-blue-200" aria-hidden="true" />
             Role: {profile.role}
           </span>
         }

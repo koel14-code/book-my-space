@@ -209,8 +209,9 @@ export function BookingsPage() {
   return (
     <div className="space-y-8">
       <PageHeader
+        tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50 px-3 py-1 text-caption font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
             <CalendarCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
             Booking Management
           </span>

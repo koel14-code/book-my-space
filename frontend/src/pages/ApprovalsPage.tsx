@@ -261,8 +261,9 @@ export function ApprovalsPage() {
   return (
     <div className="space-y-8">
       <PageHeader
+        tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50 px-3 py-1 text-caption font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Authority Review Queue
           </span>
@@ -275,9 +276,9 @@ export function ApprovalsPage() {
         }
         actions={
           reviewerAuthority && (
-            <div className="inline-flex items-center gap-2 rounded-control border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-caption font-semibold text-navy">
+            <div className="inline-flex items-center gap-2 rounded-control border border-white/25 bg-white/12 px-3.5 py-2 text-caption font-semibold text-white backdrop-blur-xs">
               <ShieldCheck
-                className="h-4 w-4 text-primary"
+                className="h-4 w-4 text-blue-200"
                 aria-hidden="true"
               />
               <span>

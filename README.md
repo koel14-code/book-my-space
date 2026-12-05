@@ -77,7 +77,7 @@ From lecture halls and computer laboratories to auditoriums, library study zones
 | Layer | Technology |
 |---|---|
 | **Frontend** | React 19, TypeScript, Vite |
-| **Styling & Icons** | Tailwind CSS v4, Lucide React, lightweight inline SVG charts/illustrations |
+| **Styling & Icons** | Tailwind CSS v4, Motion (`motion/react`), Lucide React, lightweight inline SVG charts/illustrations |
 | **Routing** | React Router v7 |
 | **Campus Map** | Leaflet, React Leaflet (Esri World Imagery tiles) |
 | **Backend & Database** | Supabase PostgreSQL, PostgREST, hardened `SECURITY DEFINER` RPCs |

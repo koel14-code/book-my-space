@@ -456,14 +456,15 @@ export function SpacesPage() {
   return (
     <div className="space-y-8">
       <PageHeader
+        tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50 px-3 py-1 text-caption font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
             <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
             Campus Space Directory
           </span>
         }
         title="Discover Campus Spaces"
-        description="Find the perfect space for your next class, meeting, event or project."
+        description="Search rooms, apply live Asia/Kolkata availability filters, and jump directly into open booking slots."
         actions={
           filtersActive ? (
             <Button
@@ -471,6 +472,7 @@ export function SpacesPage() {
               size="sm"
               leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
               onClick={handleClearFilters}
+              className="border-white/30 bg-white/10 text-white hover:bg-white/20"
             >
               Clear All Filters
             </Button>

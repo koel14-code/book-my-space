@@ -444,12 +444,19 @@ export function BookingDetailsPage() {
             )}
 
             {booking.approvalHistory && booking.approvalHistory.length > 0 ? (
-              <ul className="space-y-3">
+              <ul className="relative space-y-4 pl-6 before:absolute before:top-2 before:bottom-2 before:left-2.5 before:w-0.5 before:bg-slate-200">
                 {booking.approvalHistory.map((entry, idx) => (
                   <li
                     key={`${entry.decidedAt}-${idx}`}
-                    className="rounded-control border border-border bg-surface p-4 text-body"
+                    className="relative rounded-control border border-border bg-surface p-4 text-body"
                   >
+                    <span
+                      aria-hidden="true"
+                      className={[
+                        'absolute top-5 -left-[22px] h-3 w-3 rounded-full ring-4 ring-white',
+                        entry.decision === 'Approved' ? 'bg-success' : 'bg-danger',
+                      ].join(' ')}
+                    />
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <StatusBadge status={entry.decision} size="sm" />
@@ -481,7 +488,7 @@ export function BookingDetailsPage() {
         </div>
 
         {/* Right Sidebar: Space Info & Status Metadata */}
-        <aside className="space-y-6 lg:col-span-4">
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <section className="space-y-4 rounded-panel border border-border bg-white p-6 shadow-card">
             <h2 className="text-card-title font-semibold text-navy">
               Space Information

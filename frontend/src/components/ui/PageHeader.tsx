@@ -9,41 +9,67 @@ export interface PageHeaderProps {
   badge?: ReactNode;
   /** Optional action button or group aligned on the right on larger screens. */
   actions?: ReactNode;
+  /** Visual style tone: clean light editorial or deep navy masthead. */
+  tone?: 'light' | 'navy';
   /** Additional wrapper classes. */
   className?: string;
 }
 
 /**
- * Consistent page header providing title hierarchy, optional summary, and action slots.
+ * Editorial SaaS masthead providing clear typographic hierarchy, eyebrow context, and action controls.
  */
 export function PageHeader({
   title,
   description,
   badge,
   actions,
+  tone = 'light',
   className = '',
 }: PageHeaderProps) {
+  const isNavy = tone === 'navy';
+
   return (
-    <div
+    <header
       className={[
-        'relative overflow-hidden rounded-panel border border-border/90 bg-white px-5 py-5 shadow-card sm:px-7 sm:py-6',
+        'relative overflow-hidden rounded-panel border px-5 py-6 shadow-card sm:px-8 sm:py-7',
+        isNavy
+          ? 'border-navy/25 bg-gradient-to-br from-[#0B132B] via-navy to-[#1E3A8A] text-white'
+          : 'border-slate-200/90 bg-white text-navy',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-navy via-primary to-blue-400"
-      />
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0 space-y-2">
+      {isNavy ? (
+        <div
+          aria-hidden="true"
+          className="bg-editorial-lines pointer-events-none absolute inset-0 opacity-60"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-blue-50/90 blur-2xl"
+        />
+      )}
+
+      <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 space-y-2.5">
           {badge && <div>{badge}</div>}
-          <h1 className="text-2xl font-bold tracking-tight text-navy sm:text-page-title">
+          <h1
+            className={[
+              'font-display text-2xl font-extrabold tracking-tight sm:text-page-title',
+              isNavy ? 'text-white' : 'text-navy',
+            ].join(' ')}
+          >
             {title}
           </h1>
           {description && (
-            <p className="max-w-2xl text-body leading-relaxed text-muted">
+            <p
+              className={[
+                'max-w-2xl text-body leading-relaxed',
+                isNavy ? 'text-blue-100/90' : 'text-slate-600',
+              ].join(' ')}
+            >
               {description}
             </p>
           )}
@@ -55,6 +81,6 @@ export function PageHeader({
           </div>
         )}
       </div>
-    </div>
+    </header>
   );
 }

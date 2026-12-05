@@ -491,12 +491,15 @@ export function SpaceDetailsPage() {
           />
         </div>
 
-        {/* Right Column: Key Specifications & Facilities */}
-        <aside className="space-y-6 lg:col-span-4">
-          <section className="space-y-4 rounded-panel border border-border bg-white p-6 shadow-card">
-            <h2 className="text-card-title font-semibold text-navy">
-              Space Specifications
-            </h2>
+        {/* Right Column: Sticky Key Specifications, Action & Facilities */}
+        <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+          <section className="space-y-4 rounded-panel border border-slate-200/90 bg-white p-6 shadow-card">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display text-card-title font-bold text-navy">
+                Space Specifications
+              </h2>
+              <StatusBadge status={space.status} size="sm" />
+            </div>
             <dl className="space-y-3 text-body">
               <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-2.5">
                 <dt className="flex items-center gap-2 text-muted">
@@ -512,20 +515,27 @@ export function SpaceDetailsPage() {
                 </dt>
                 <dd className="font-medium text-navy">{space.floor}</dd>
               </div>
-              <div className="flex items-center justify-between gap-2 border-b border-border/70 pb-2.5">
+              <div className="flex items-center justify-between gap-2">
                 <dt className="flex items-center gap-2 text-muted">
                   <Users className="h-4 w-4 text-primary" aria-hidden="true" />
                   Capacity
                 </dt>
-                <dd className="font-medium text-navy">{space.capacity} seats</dd>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <dt className="text-muted">Availability</dt>
-                <dd>
-                  <StatusBadge status={space.status} size="sm" />
+                <dd className="tabular-nums font-semibold text-navy">
+                  {space.capacity} seats
                 </dd>
               </div>
             </dl>
+            <div className="border-t border-slate-100 pt-3">
+              <Button
+                variant="primary"
+                size="md"
+                fullWidth
+                leftIcon={<CalendarPlus className="h-4 w-4" />}
+                onClick={() => navigate(`/spaces/${space.id}/book`)}
+              >
+                Request Booking
+              </Button>
+            </div>
           </section>
 
           <section className="space-y-3 rounded-panel border border-border bg-white p-6 shadow-card">

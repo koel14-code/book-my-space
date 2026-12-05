@@ -253,8 +253,9 @@ export function AdminSpacesPage() {
   return (
     <div className="space-y-8">
       <PageHeader
+        tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50 px-3 py-1 text-caption font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             Admin Space Management
           </span>
@@ -273,6 +274,7 @@ export function AdminSpacesPage() {
                 />
               }
               onClick={() => void loadData()}
+              className="border-white/30 bg-white/10 text-white hover:bg-white/20"
             >
               Refresh
             </Button>
@@ -281,6 +283,7 @@ export function AdminSpacesPage() {
                 variant="outline"
                 size="md"
                 leftIcon={<BarChart3 className="h-4 w-4" />}
+                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
               >
                 Admin Dashboard
               </Button>

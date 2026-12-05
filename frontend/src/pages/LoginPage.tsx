@@ -92,9 +92,16 @@ export function LoginPage() {
     <div className="bg-campus-grid flex min-h-screen items-center justify-center bg-surface px-4 py-10">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-panel border border-border bg-white shadow-card-hover lg:grid-cols-12">
         {/* Institutional Feature Panel (Desktop) */}
-        <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-navy via-[#1E3A8A] to-[#1D4ED8] p-8 text-white lg:col-span-5 lg:flex">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B132B] via-navy to-[#1E3A8A] p-8 text-white lg:col-span-5 lg:flex">
+          <div className="bg-editorial-lines pointer-events-none absolute inset-0 opacity-60" />
+          <div className="relative z-10 space-y-4">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-200 transition-colors hover:text-white"
+            >
+              ← Back to Overview
+            </Link>
+            <div className="flex items-center gap-3 pt-2">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
                 <Building2 className="h-6 w-6" aria-hidden="true" />
               </span>
@@ -115,7 +122,7 @@ export function LoginPage() {
             </p>
           </div>
 
-          <ul className="space-y-3 border-t border-white/15 pt-6 text-xs text-blue-100">
+          <ul className="relative z-10 space-y-3 border-t border-white/15 pt-6 text-xs text-blue-100">
             <li className="flex items-center gap-2.5">
               <CalendarCheck2 className="h-4 w-4 shrink-0 text-blue-200" aria-hidden="true" />
               <span>Live Monday–Sunday slot availability</span>

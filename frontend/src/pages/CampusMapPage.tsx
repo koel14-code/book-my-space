@@ -174,8 +174,9 @@ export function CampusMapPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-200 bg-blue-50 px-3 py-1 text-caption font-semibold text-primary">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             Campus Spatial Directory
           </span>
@@ -194,6 +195,7 @@ export function CampusMapPage() {
                 />
               }
               onClick={() => void loadSpaces()}
+              className="border-white/30 bg-white/10 text-white hover:bg-white/20"
             >
               Refresh
             </Button>

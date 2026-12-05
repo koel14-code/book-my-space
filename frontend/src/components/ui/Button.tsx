@@ -21,19 +21,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary text-white shadow-control hover:bg-primary-hover hover:shadow-sm focus-visible:ring-primary/40 disabled:bg-primary/50',
+    'bg-gradient-to-b from-primary to-primary-hover text-white shadow-[0_2px_8px_-2px_rgb(59_130_246/0.55)] hover:brightness-105 hover:shadow-[0_6px_16px_-4px_rgb(59_130_246/0.55)] focus-visible:ring-primary/40 disabled:opacity-55',
   secondary:
     'bg-navy text-white shadow-control hover:bg-navy/92 hover:shadow-sm focus-visible:ring-navy/35 disabled:bg-navy/45',
   outline:
-    'border border-border bg-white text-navy shadow-control hover:border-primary/45 hover:bg-blue-50/55 focus-visible:ring-primary/35 disabled:bg-surface disabled:text-muted',
+    'border border-slate-200/95 bg-white text-navy shadow-control hover:border-primary/45 hover:bg-blue-50/55 focus-visible:ring-primary/35 disabled:bg-surface disabled:text-muted',
   danger:
     'bg-danger text-white shadow-control hover:bg-red-600 hover:shadow-sm focus-visible:ring-danger/40 disabled:bg-danger/50',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8.5 gap-1.5 px-3 text-caption',
+  sm: 'h-8.5 gap-1.5 px-3.5 text-caption',
   md: 'h-10 gap-2 px-4 text-body',
-  lg: 'h-11 gap-2 px-5 text-body',
+  lg: 'h-11.5 gap-2 px-5.5 text-body',
 };
 
 /**
