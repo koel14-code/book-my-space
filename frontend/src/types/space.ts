@@ -114,6 +114,8 @@ export interface SpaceFilters {
   availability: AvailabilityFilter;
   minCapacity: number;
   facilities: string[];
+  building: string;
+  purpose: string;
   slotDate: string;
   slotStartTime: string;
   slotEndTime: string;

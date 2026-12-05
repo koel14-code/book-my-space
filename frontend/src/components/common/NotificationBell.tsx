@@ -22,17 +22,18 @@ function getNotificationVisual(type: NotificationType) {
     case 'booking_approved':
       return {
         icon: CheckCircle2,
-        badgeClass: 'bg-green-50 text-success ring-green-200',
+        badgeClass:
+          'bg-emerald-400/12 text-emerald-300 ring-emerald-400/25',
       };
     case 'booking_pending_approval':
       return {
         icon: Clock3,
-        badgeClass: 'bg-amber-50 text-warning ring-amber-200',
+        badgeClass: 'bg-amber-400/12 text-amber-300 ring-amber-400/25',
       };
     case 'booking_rejected':
       return {
         icon: XCircle,
-        badgeClass: 'bg-red-50 text-danger ring-red-200',
+        badgeClass: 'bg-rose-500/12 text-rose-300 ring-rose-400/25',
       };
   }
 }
@@ -129,17 +130,17 @@ export function NotificationBell() {
         title="Notifications"
         className={[
           'relative inline-flex h-9 w-9 items-center justify-center rounded-control border transition-all',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40',
           isOpen
-            ? 'border-blue-300 bg-blue-50 text-navy shadow-2xs'
-            : 'border-slate-200/90 bg-white text-slate-700 hover:border-blue-200 hover:bg-blue-50/60 hover:text-navy',
+            ? 'border-cyan-400/50 bg-cyan-400/15 text-cyan-200'
+            : 'border-white/[0.09] bg-[#0D1526] text-slate-300 hover:border-cyan-400/35 hover:bg-[#131D33] hover:text-white',
         ].join(' ')}
       >
         <Bell className="h-4 w-4 shrink-0" aria-hidden="true" />
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -top-1.5 -right-1.5 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-[#3B82F6] px-1 py-0.5 text-[10px] leading-none font-bold text-white ring-2 ring-white"
+            className="absolute -top-1.5 -right-1.5 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-cyan-400 px-1 py-0.5 text-[10px] leading-none font-bold text-[#04121F] ring-2 ring-[#080F20]"
           >
             {unreadLabel}
           </span>
@@ -151,10 +152,10 @@ export function NotificationBell() {
           id={panelId}
           role="dialog"
           aria-label="Booking notifications"
-          className="fixed inset-x-3 top-[4.25rem] z-40 rounded-panel border border-border bg-white shadow-xl sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-96"
+          className="fixed inset-x-3 top-[4.5rem] z-40 overflow-hidden rounded-panel border border-white/12 bg-[#0D1526]/95 shadow-2xl backdrop-blur-xl sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-96"
         >
           {/* Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-border bg-gradient-to-r from-surface to-white px-4 py-3">
+          <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] bg-[#131D33]/80 px-4 py-3">
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-navy">Notifications</h2>
               {unreadCount > 0 && (
@@ -269,9 +270,9 @@ export function NotificationBell() {
                   return (
                     <li
                       key={item.id}
-                      className={item.isRead ? 'bg-white' : 'bg-blue-50/55'}
+                      className={item.isRead ? 'bg-transparent' : 'bg-cyan-400/[0.06]'}
                     >
-                      <div className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-slate-50/90">
+                      <div className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-white/[0.04]">
                         <span
                           className={[
                             'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1',

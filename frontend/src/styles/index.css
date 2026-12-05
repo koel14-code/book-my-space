@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand & Surface Palette */
-  --color-navy: #172554;
-  --color-navy-deep: #0B132B;
-  --color-primary: #3B82F6;
-  --color-primary-hover: #2563EB;
-  --color-surface: #F8FAFC;
-  --color-white: #FFFFFF;
+  /* Quiet-Futuristic Campus Brand & Surface Palette */
+  --color-navy: #F1F5F9;
+  --color-navy-deep: #060B18;
+  --color-graphite: #0D1526;
+  --color-graphite-elevated: #131D33;
+  --color-primary: #22D3EE;
+  --color-primary-hover: #06B6D4;
+  --color-violet: #8B5CF6;
+  --color-surface: #060B18;
+  --color-white: #0D1526;
 
   /* Semantic Status & Neutral Colors */
-  --color-success: #16A34A;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
-  --color-muted: #64748B;
-  --color-border: #E2E8F0;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+  --color-muted: #94A3B8;
+  --color-border: rgb(255 255 255 / 0.09);
 
   /* Typography */
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -28,7 +31,7 @@
   --text-card-title: 1rem;
   --text-card-title--line-height: 1.5rem;
   --text-body: 0.875rem;
-  --text-body--line-height: 1.4rem;
+  --text-body--line-height: 1.45rem;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
 
@@ -43,10 +46,10 @@
   --radius-panel: 1.25rem;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 12px -4px rgb(23 37 84 / 0.05);
-  --shadow-card-hover: 0 18px 38px -12px rgb(23 37 84 / 0.14), 0 6px 14px -6px rgb(59 130 246 / 0.12);
-  --shadow-control: 0 1px 2px 0 rgb(23 37 84 / 0.05);
+  /* Soft Ambient Shadows */
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 8px 24px -8px rgb(2 6 23 / 0.65);
+  --shadow-card-hover: 0 14px 36px -10px rgb(2 6 23 / 0.8), 0 0 0 1px rgb(34 211 238 / 0.18);
+  --shadow-control: 0 1px 2px 0 rgb(0 0 0 / 0.35);
 
   /* Transitions */
   --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
@@ -57,54 +60,168 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--color-surface);
-    color: var(--color-navy);
+    background-color: #060B18;
+    color: #F1F5F9;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
-}
 
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes floatDelayed {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(6px);
+  input[type="date"],
+  input[type="time"],
+  select,
+  textarea,
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"] {
+    color-scheme: dark;
   }
 }
 
-@keyframes pulseOrb {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.72;
-    transform: scale(1.06);
-  }
+/* Override legacy light surface utilities cleanly for cohesive dark graphite contrast */
+.text-slate-700 {
+  color: #CBD5E1;
+}
+.text-slate-600 {
+  color: #94A3B8;
+}
+.text-slate-500 {
+  color: #94A3B8;
+}
+.text-slate-900 {
+  color: #F1F5F9;
+}
+.text-amber-700,
+.text-amber-800,
+.text-amber-900,
+.text-amber-950 {
+  color: #FDE68A;
+}
+.text-purple-700,
+.text-purple-800,
+.text-purple-900,
+.text-purple-950 {
+  color: #DDD6FE;
+}
+.text-orange-700,
+.text-orange-800,
+.text-orange-900 {
+  color: #FED7AA;
+}
+.text-emerald-700 {
+  color: #6EE7B7;
+}
+.bg-slate-50,
+.bg-slate-100 {
+  background-color: rgb(255 255 255 / 0.04);
+}
+.bg-slate-200 {
+  background-color: rgb(255 255 255 / 0.08);
+}
+.bg-blue-50,
+.bg-blue-50\/35,
+.bg-blue-50\/40,
+.bg-blue-50\/50,
+.bg-blue-50\/60,
+.bg-blue-50\/70,
+.bg-blue-50\/75,
+.bg-blue-50\/80 {
+  background-color: rgb(34 211 238 / 0.09);
+}
+.bg-green-50,
+.bg-green-50\/40,
+.bg-emerald-50 {
+  background-color: rgb(52 211 153 / 0.1);
+}
+.bg-amber-50,
+.bg-amber-50\/75,
+.bg-amber-50\/80,
+.bg-amber-50\/85,
+.bg-amber-50\/90 {
+  background-color: rgb(251 191 36 / 0.1);
+}
+.bg-orange-50 {
+  background-color: rgb(251 146 60 / 0.1);
+}
+.bg-red-50,
+.bg-red-50\/40,
+.bg-red-50\/70 {
+  background-color: rgb(248 113 113 / 0.1);
+}
+.bg-purple-50,
+.bg-purple-50\/60 {
+  background-color: rgb(139 92 246 / 0.1);
+}
+.border-slate-100,
+.border-slate-200,
+.border-slate-300 {
+  border-color: rgb(255 255 255 / 0.09);
+}
+.border-blue-100,
+.border-blue-200 {
+  border-color: rgb(34 211 238 / 0.25);
+}
+.border-green-200,
+.border-emerald-200 {
+  border-color: rgb(52 211 153 / 0.28);
+}
+.border-amber-200,
+.border-orange-200 {
+  border-color: rgb(251 191 36 / 0.28);
+}
+.border-red-200 {
+  border-color: rgb(248 113 113 / 0.28);
+}
+.border-purple-200 {
+  border-color: rgb(139 92 246 / 0.3);
+}
+
+/* Dark graphite styling for Leaflet map popups */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: #0D1526 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+/* Restrained quiet-futuristic surfaces & subtle dot grid */
+.bg-campus-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.12) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.bg-editorial-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-surface {
+  background-color: rgb(13 21 38 / 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 @keyframes fadeUpIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -112,44 +229,12 @@
   }
 }
 
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: floatDelayed 7s ease-in-out 0.9s infinite;
-}
-
-.animate-pulse-orb {
-  animation: pulseOrb 8s ease-in-out infinite;
-}
-
 .animate-fade-up {
-  animation: fadeUpIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUpIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
-  .animate-float-delayed,
-  .animate-pulse-orb,
   .animate-fade-up {
     animation: none;
   }
-}
-
-.bg-campus-grid {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.18) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-.bg-editorial-lines {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
 }

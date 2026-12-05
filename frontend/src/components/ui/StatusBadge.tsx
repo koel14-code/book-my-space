@@ -26,40 +26,40 @@ interface StatusStyleConfig {
 
 const statusStyleMap: Record<BadgeStatus, StatusStyleConfig> = {
   Available: {
-    badge: 'border-green-200/90 bg-green-50/90 text-success',
-    dot: 'bg-success',
+    badge: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+    dot: 'bg-emerald-400',
   },
   Approved: {
-    badge: 'border-emerald-200/90 bg-emerald-50/90 text-success',
-    dot: 'bg-success',
+    badge: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+    dot: 'bg-emerald-400',
   },
   Confirmed: {
-    badge: 'border-green-200/90 bg-green-50/90 text-success',
-    dot: 'bg-success',
+    badge: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+    dot: 'bg-emerald-400',
   },
   Pending: {
-    badge: 'border-amber-200/90 bg-amber-50/90 text-amber-700',
-    dot: 'bg-warning',
+    badge: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
+    dot: 'bg-amber-400',
   },
   'Pending Approval': {
-    badge: 'border-amber-200/90 bg-amber-50/90 text-amber-700',
-    dot: 'bg-warning',
+    badge: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
+    dot: 'bg-amber-400',
   },
   'Under Maintenance': {
-    badge: 'border-orange-200/90 bg-orange-50/90 text-orange-700',
-    dot: 'bg-warning',
+    badge: 'border-violet-400/30 bg-violet-500/12 text-violet-300',
+    dot: 'bg-violet-400',
   },
   Occupied: {
-    badge: 'border-red-200/90 bg-red-50/90 text-danger',
-    dot: 'bg-danger',
+    badge: 'border-rose-400/30 bg-rose-500/12 text-rose-300',
+    dot: 'bg-rose-400',
   },
   Rejected: {
-    badge: 'border-red-200/90 bg-red-50/90 text-danger',
-    dot: 'bg-danger',
+    badge: 'border-rose-400/30 bg-rose-500/12 text-rose-300',
+    dot: 'bg-rose-400',
   },
   Cancelled: {
-    badge: 'border-slate-300/90 bg-slate-100 text-muted',
-    dot: 'bg-muted',
+    badge: 'border-white/15 bg-white/[0.06] text-slate-300',
+    dot: 'bg-slate-400',
   },
 };
 
@@ -69,7 +69,8 @@ const sizeMap: Record<'sm' | 'md', string> = {
 };
 
 /**
- * Semantic status pill communicating space availability or booking approval state.
+ * Semantic status pill communicating availability (mint green), pending (amber),
+ * maintenance (subtle violet), or occupied/rejected (rose).
  */
 export function StatusBadge({
   status,

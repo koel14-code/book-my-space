@@ -401,11 +401,11 @@ export function SpaceDetailsPage() {
         {/* Left Column: Visual Placeholder, Description & Permitted Activities */}
         <div className="space-y-6 lg:col-span-8">
           {/* Space Visual Preview */}
-          <div className="relative overflow-hidden rounded-panel border border-navy/20 bg-gradient-to-br from-navy via-[#1E3A8A] to-primary p-6 text-white shadow-card-hover sm:p-8">
+          <div className="relative overflow-hidden rounded-panel border border-white/[0.1] bg-gradient-to-br from-[#091020] via-[#0D1526] to-[#131D33] p-6 text-slate-100 shadow-card-hover sm:p-8">
             <svg
               aria-hidden="true"
               viewBox="0 0 280 180"
-              className="pointer-events-none absolute -right-6 -bottom-6 hidden h-44 w-64 opacity-15 sm:block"
+              className="pointer-events-none absolute -right-6 -bottom-6 hidden h-44 w-64 text-cyan-400 opacity-15 sm:block"
               fill="none"
             >
               <rect x="20" y="20" width="100" height="140" rx="12" stroke="currentColor" strokeWidth="2" />
@@ -421,20 +421,20 @@ export function SpaceDetailsPage() {
             ) : (
               <div className="relative z-10 flex min-h-48 flex-col justify-between gap-6">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-pill border border-white/20 bg-white/12 px-3 py-1 text-caption font-medium backdrop-blur-xs">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 rounded-pill border border-white/[0.14] bg-[#060B18]/75 px-3 py-1 text-caption font-medium text-slate-200 backdrop-blur-xs">
+                    <MapPin className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
                     {space.building} · {space.floor}
                   </span>
-                  <span className="rounded-md border border-white/20 bg-white/12 px-2.5 py-1 font-mono text-caption font-semibold">
+                  <span className="rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-caption font-semibold text-cyan-300">
                     {space.code}
                   </span>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-caption uppercase tracking-wider text-blue-200">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300">
                     Campus Space Preview
                   </p>
-                  <p className="text-xl font-bold sm:text-2xl">{space.name}</p>
-                  <p className="text-body text-blue-100">
+                  <p className="text-xl font-bold text-slate-100 sm:text-2xl">{space.name}</p>
+                  <p className="text-body text-slate-300">
                     {space.category} · {space.capacity} seats
                   </p>
                 </div>

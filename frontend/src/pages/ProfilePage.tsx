@@ -170,7 +170,7 @@ export function ProfilePage() {
       <PageHeader
         tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-caption font-semibold text-cyan-300">
             <User className="h-3.5 w-3.5" aria-hidden="true" />
             Account Profile
           </span>
@@ -178,8 +178,8 @@ export function ProfilePage() {
         title={profile.fullName}
         description="View your verified institutional role and keep your personal contact and academic details up to date."
         actions={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-white/25 bg-white/12 px-3.5 py-1.5 text-caption font-semibold text-white backdrop-blur-xs">
-            <ShieldCheck className="h-4 w-4 text-blue-200" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-white/[0.14] bg-[#091020]/80 px-3.5 py-1.5 text-caption font-semibold text-slate-100 backdrop-blur-xs">
+            <ShieldCheck className="h-4 w-4 text-cyan-300" aria-hidden="true" />
             Role: {profile.role}
           </span>
         }
@@ -416,7 +416,7 @@ export function ProfilePage() {
         <aside className="relative space-y-5 overflow-hidden rounded-panel border border-border bg-white p-6 shadow-card lg:col-span-5">
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-0.5 bg-navy"
+            className="absolute inset-x-0 top-0 h-0.5 bg-cyan-400/70"
           />
           <div className="border-b border-border pb-4">
             <h2 className="text-section-title font-semibold text-navy">

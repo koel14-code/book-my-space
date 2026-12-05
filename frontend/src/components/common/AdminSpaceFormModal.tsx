@@ -315,7 +315,7 @@ export function AdminSpaceFormModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-space-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040814]/80 p-4 backdrop-blur-sm"
       onClick={() => {
         if (!isSubmitting && !isCreatingFacility) {
           onClose();
@@ -323,7 +323,7 @@ export function AdminSpaceFormModal({
       }}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-panel border border-border bg-white shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-panel border border-white/12 bg-[#0D1526] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Modal Header */}

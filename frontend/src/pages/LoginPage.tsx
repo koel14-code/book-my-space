@@ -92,7 +92,7 @@ export function LoginPage() {
     <div className="bg-campus-grid flex min-h-screen items-center justify-center bg-surface px-4 py-10">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-panel border border-border bg-white shadow-card-hover lg:grid-cols-12">
         {/* Institutional Feature Panel (Desktop) */}
-        <aside className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B132B] via-navy to-[#1E3A8A] p-8 text-white lg:col-span-5 lg:flex">
+        <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[0.08] bg-gradient-to-br from-[#060B18] via-[#0B1325] to-[#111C33] p-8 text-slate-100 lg:col-span-5 lg:flex">
           <div className="bg-editorial-lines pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative z-10 space-y-4">
             <Link
@@ -141,7 +141,7 @@ export function LoginPage() {
         {/* Sign In Form */}
         <section className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
           <div className="mb-6 flex flex-col items-center text-center lg:hidden">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-navy to-blue-800 text-white shadow-card">
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/12 text-cyan-300 shadow-card">
               <Building2 className="h-6 w-6" aria-hidden="true" />
             </span>
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-navy">

@@ -176,7 +176,7 @@ export function CampusMapPage() {
       <PageHeader
         tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-caption font-semibold text-cyan-300">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             Campus Spatial Directory
           </span>
@@ -438,8 +438,8 @@ export function CampusMapPage() {
                       className={[
                         'inline-flex items-center gap-2 rounded-pill border px-3 py-1.5 text-caption font-medium transition-colors',
                         selected
-                          ? 'border-primary bg-primary text-white shadow-control'
-                          : 'border-border bg-surface text-navy hover:border-primary/40 hover:bg-blue-50/60',
+                          ? 'border-cyan-400 bg-cyan-400 text-[#04121F] font-semibold shadow-control'
+                          : 'border-white/[0.1] bg-[#091020] text-slate-200 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-200',
                       ].join(' ')}
                     >
                       <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -448,8 +448,8 @@ export function CampusMapPage() {
                         className={[
                           'rounded-pill px-1.5 py-0.5 text-[10px] font-bold',
                           selected
-                            ? 'bg-white/20 text-white'
-                            : 'bg-white text-primary ring-1 ring-border',
+                            ? 'bg-[#04121F]/15 text-[#04121F]'
+                            : 'bg-[#0D1526] text-cyan-300 ring-1 ring-white/[0.1]',
                         ].join(' ')}
                       >
                         {building.availableSpaces}/{building.totalSpaces}

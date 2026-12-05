@@ -147,7 +147,7 @@ export function AdminDashboardPage() {
       <PageHeader
         tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-caption font-semibold text-cyan-300">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Central Administrator Console
           </span>
@@ -348,13 +348,13 @@ export function AdminDashboardPage() {
                 {
                   label: 'Available',
                   value: summary.availableSpaces,
-                  color: '#16A34A',
+                  color: '#34D399',
                   dotClass: 'bg-success',
                 },
                 {
                   label: 'Under Maintenance',
                   value: summary.maintenanceSpaces,
-                  color: '#F59E0B',
+                  color: '#FBBF24',
                   dotClass: 'bg-warning',
                 },
                 ...(occupiedOrOtherActive > 0
@@ -362,7 +362,7 @@ export function AdminDashboardPage() {
                       {
                         label: 'Occupied / Held',
                         value: occupiedOrOtherActive,
-                        color: '#3B82F6',
+                        color: '#22D3EE',
                         dotClass: 'bg-primary',
                       },
                     ]
@@ -370,7 +370,7 @@ export function AdminDashboardPage() {
                 {
                   label: 'Inactive',
                   value: summary.inactiveSpaces,
-                  color: '#EF4444',
+                  color: '#F87171',
                   dotClass: 'bg-danger',
                 },
               ]);
@@ -401,7 +401,7 @@ export function AdminDashboardPage() {
                           cy="52"
                           r="40"
                           fill="none"
-                          stroke="#E2E8F0"
+                          stroke="#1E293B"
                           strokeWidth="12"
                         />
                         {donut.total > 0 &&
@@ -510,7 +510,7 @@ export function AdminDashboardPage() {
 
                   {/* Proportional Stacked Bar */}
                   <div
-                    className="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-slate-100 ring-1 ring-border/70"
+                    className="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-[#091020] ring-1 ring-white/[0.08]"
                     role="img"
                     aria-label="Booking lifecycle distribution bar"
                   >
@@ -603,8 +603,8 @@ export function AdminDashboardPage() {
                       className={[
                         'rounded-pill border px-3 py-1 text-caption font-medium transition-colors',
                         active
-                          ? 'border-primary bg-primary text-white shadow-control'
-                          : 'border-border bg-surface text-slate-700 hover:border-primary/40 hover:bg-blue-50/60',
+                          ? 'border-cyan-400 bg-cyan-400 text-[#04121F] font-semibold shadow-control'
+                          : 'border-white/[0.1] bg-[#091020] text-slate-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-200',
                       ].join(' ')}
                     >
                       {option}

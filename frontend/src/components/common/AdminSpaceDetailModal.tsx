@@ -57,13 +57,13 @@ export function AdminSpaceDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-space-detail-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/45 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040814]/80 p-4 backdrop-blur-sm"
       onClick={() => {
         if (!isUpdatingActivation) onClose();
       }}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-panel border border-border bg-white shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-panel border border-white/12 bg-[#0D1526] shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">

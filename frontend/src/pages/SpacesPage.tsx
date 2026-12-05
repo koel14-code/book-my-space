@@ -59,6 +59,17 @@ import {
 
 const SEARCH_HISTORY_DEBOUNCE_MS = 250;
 
+const PURPOSE_OPTIONS = [
+  'Academic Lecture',
+  'Group Study',
+  'Project Discussion',
+  'Workshop',
+  'Seminar',
+  'Departmental Meeting',
+  'Club Activity',
+  'Cultural Activity',
+] as const;
+
 type ViewMode = 'grid' | 'list';
 
 /**
@@ -260,6 +271,15 @@ export function SpacesPage() {
         ? String(preferredDuration)
         : '';
 
+  const buildingOptions = useMemo(() => {
+    const unique = new Set<string>();
+    for (const space of spaces) {
+      if (space.building) unique.add(space.building);
+    }
+    if (filters.building) unique.add(filters.building);
+    return Array.from(unique).sort((a, b) => a.localeCompare(b));
+  }, [spaces, filters.building]);
+
   const filteredSpaces = useMemo(
     () =>
       filterSpacesWithWindowAvailability(
@@ -458,7 +478,7 @@ export function SpacesPage() {
       <PageHeader
         tone="navy"
         badge={
-          <span className="inline-flex items-center gap-1.5 rounded-pill border border-blue-400/35 bg-blue-500/15 px-3 py-1 text-caption font-semibold text-blue-200">
+          <span className="inline-flex items-center gap-1.5 rounded-pill border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-caption font-semibold text-cyan-300">
             <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
             Campus Space Directory
           </span>
@@ -472,7 +492,6 @@ export function SpacesPage() {
               size="sm"
               leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
               onClick={handleClearFilters}
-              className="border-white/30 bg-white/10 text-white hover:bg-white/20"
             >
               Clear All Filters
             </Button>
@@ -551,8 +570,65 @@ export function SpacesPage() {
           </div>
         </div>
 
+        {/* Building & Purpose Filters */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="building-filter"
+              className="mb-1.5 block text-caption font-semibold text-navy"
+            >
+              Building
+            </label>
+            <select
+              id="building-filter"
+              value={filters.building}
+              onChange={(event) =>
+                updateFilters((prev) => ({
+                  ...prev,
+                  building: event.target.value,
+                }))
+              }
+              className="h-11 w-full rounded-control border border-border bg-white px-3 text-body text-navy shadow-control focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            >
+              <option value="">All buildings</option>
+              {buildingOptions.map((buildingName) => (
+                <option key={buildingName} value={buildingName}>
+                  {buildingName}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="purpose-filter"
+              className="mb-1.5 block text-caption font-semibold text-navy"
+            >
+              Purpose
+            </label>
+            <select
+              id="purpose-filter"
+              value={filters.purpose}
+              onChange={(event) =>
+                updateFilters((prev) => ({
+                  ...prev,
+                  purpose: event.target.value,
+                }))
+              }
+              className="h-11 w-full rounded-control border border-border bg-white px-3 text-body text-navy shadow-control focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            >
+              <option value="">All purposes</option>
+              {PURPOSE_OPTIONS.map((purposeOption) => (
+                <option key={purposeOption} value={purposeOption}>
+                  {purposeOption}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         {/* Live Time-Slot Availability Filter */}
-        <div className="space-y-3 rounded-card border border-blue-200/75 bg-blue-50/35 p-4">
+        <div className="space-y-3 rounded-card border border-cyan-400/20 bg-cyan-400/[0.06] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-caption font-semibold text-navy">
               <CalendarClock
@@ -752,10 +828,10 @@ export function SpacesPage() {
                   onClick={() => toggleCategory(category)}
                   className={[
                     'rounded-pill border px-3 py-1.5 text-caption font-medium transition-colors ease-ui',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40',
                     isSelected
-                      ? 'border-primary bg-primary text-white shadow-control'
-                      : 'border-border bg-surface text-slate-700 hover:border-primary/40 hover:bg-blue-50/60 hover:text-navy',
+                      ? 'border-cyan-400 bg-cyan-400 text-[#04121F] font-semibold shadow-control'
+                      : 'border-white/[0.1] bg-[#091020] text-slate-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-200',
                   ].join(' ')}
                 >
                   {category}
@@ -933,8 +1009,8 @@ export function SpacesPage() {
                   className={[
                     'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-caption font-medium transition-colors',
                     viewMode === 'grid'
-                      ? 'bg-primary text-white'
-                      : 'text-muted hover:text-navy',
+                      ? 'bg-cyan-400 text-[#04121F] font-semibold'
+                      : 'text-slate-400 hover:text-slate-100',
                   ].join(' ')}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
@@ -942,14 +1018,14 @@ export function SpacesPage() {
                 </button>
                 <button
                   type="button"
-                  aria-label="List view"
-                  aria-pressed={viewMode === 'list'}
                   onClick={() => setViewMode('list')}
+                  aria-pressed={viewMode === 'list'}
+                  aria-label="List view"
                   className={[
                     'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-caption font-medium transition-colors',
                     viewMode === 'list'
-                      ? 'bg-primary text-white'
-                      : 'text-muted hover:text-navy',
+                      ? 'bg-cyan-400 text-[#04121F] font-semibold'
+                      : 'text-slate-400 hover:text-slate-100',
                   ].join(' ')}
                 >
                   <List className="h-3.5 w-3.5" aria-hidden="true" />

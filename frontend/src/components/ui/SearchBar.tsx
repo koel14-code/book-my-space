@@ -22,7 +22,7 @@ export interface SearchBarProps {
 }
 
 /**
- * Accessible search input with leading icon and one-click clear button.
+ * Accessible dark graphite search input with electric cyan icon focus and one-click clear.
  */
 export function SearchBar({
   value,
@@ -60,7 +60,7 @@ export function SearchBar({
         {ariaLabel}
       </label>
       <Search
-        className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-primary/80"
+        className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-cyan-400"
         aria-hidden="true"
       />
       <input
@@ -73,10 +73,10 @@ export function SearchBar({
         disabled={disabled}
         aria-label={ariaLabel}
         className={[
-          'h-11 w-full rounded-control border border-border bg-white pr-10 pl-10 text-body text-navy shadow-control transition-colors ease-ui',
-          'placeholder:text-muted',
-          'focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
-          'disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted',
+          'h-11 w-full rounded-control border border-white/12 bg-[#091020] pr-10 pl-10 text-body text-slate-100 shadow-control transition-colors ease-ui',
+          'placeholder:text-slate-400',
+          'focus:border-cyan-400/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/20',
+          'disabled:cursor-not-allowed disabled:bg-[#0B1222] disabled:text-slate-500',
           '[&::-webkit-search-cancel-button]:appearance-none',
         ].join(' ')}
       />
@@ -85,7 +85,7 @@ export function SearchBar({
           type="button"
           onClick={handleClear}
           aria-label="Clear search"
-          className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-muted transition-colors hover:bg-blue-50 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/10 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

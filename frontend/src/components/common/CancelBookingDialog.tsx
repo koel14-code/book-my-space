@@ -46,7 +46,7 @@ export function CancelBookingDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#040814]/80 p-4 backdrop-blur-sm"
       onClick={() => {
         if (!isSubmitting) onClose();
       }}
@@ -57,7 +57,7 @@ export function CancelBookingDialog({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-md rounded-panel border border-border bg-white p-6 shadow-card-hover"
+        className="w-full max-w-md rounded-panel border border-white/12 bg-[#0D1526] p-6 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">

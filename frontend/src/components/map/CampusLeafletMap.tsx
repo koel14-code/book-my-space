@@ -228,7 +228,7 @@ export function CampusLeafletMap({
         maxZoom={CAMPUS_MAP_METADATA.maxZoom}
         scrollWheelZoom={false}
         attributionControl={true}
-        className="z-0 h-[360px] w-full bg-slate-200 sm:h-[460px] lg:h-[540px]"
+        className="z-0 h-[360px] w-full bg-[#091020] sm:h-[460px] lg:h-[540px]"
       >
         <TileLayer
           url={CAMPUS_MAP_METADATA.esriTileUrl}
@@ -257,19 +257,19 @@ export function CampusLeafletMap({
           </Tooltip>
 
           <Popup>
-            <div className="min-w-56 space-y-1.5 text-xs text-slate-700">
-              <p className="text-sm font-bold text-[#172554]">
+            <div className="min-w-56 space-y-1.5 text-xs text-slate-300">
+              <p className="text-sm font-bold text-slate-50">
                 {CAMPUS_MAP_METADATA.institutionName}
               </p>
-              <p className="text-slate-500">{CAMPUS_MAP_METADATA.address}</p>
-              <p className="pt-1 font-medium text-[#172554]">
+              <p className="text-slate-400">{CAMPUS_MAP_METADATA.address}</p>
+              <p className="pt-1 font-medium text-slate-100">
                 {aggregateStats.buildingCount} building group(s) ·{' '}
                 {aggregateStats.total} matching space(s)
               </p>
-              <p className="font-semibold text-emerald-700">
+              <p className="font-semibold text-emerald-300">
                 {aggregateStats.available} currently available
               </p>
-              <p className="border-t border-slate-200 pt-1.5 text-[11px] text-slate-500">
+              <p className="border-t border-white/10 pt-1.5 text-[11px] text-slate-400">
                 Use the Building Directory panel to browse spaces by building
                 and floor. Individual building pins remain pending verification.
               </p>
@@ -296,12 +296,12 @@ export function CampusLeafletMap({
                 {building.availableSpaces} available
               </Tooltip>
               <Popup>
-                <div className="min-w-48 space-y-1 text-xs text-slate-700">
-                  <p className="text-sm font-bold text-[#172554]">
+                <div className="min-w-48 space-y-1 text-xs text-slate-300">
+                  <p className="text-sm font-bold text-slate-50">
                     {building.buildingName}
                   </p>
-                  <p className="text-slate-500">{building.locationSummary}</p>
-                  <p className="pt-1 font-medium text-[#172554]">
+                  <p className="text-slate-400">{building.locationSummary}</p>
+                  <p className="pt-1 font-medium text-slate-100">
                     {building.floors.length} floor(s) · {building.totalSpaces}{' '}
                     space(s)
                   </p>

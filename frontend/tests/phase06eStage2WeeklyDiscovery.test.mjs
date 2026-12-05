@@ -91,9 +91,11 @@ const { validateBookingForm } = await import('@/utils/bookingValidation');
 const {
   buildSearchParamsFromSpaceFilters,
   DEFAULT_SPACE_FILTERS,
+  filterSpaces,
   filterSpacesWithWindowAvailability,
   getAlternativeSpaceRecommendationsForFilters,
   getAlternativeSpaceRecommendationsForSpace,
+  hasActiveSpaceFilters,
   hasValidSlotWindowFilter,
   parseSpaceFiltersFromSearchParams,
 } = await import('@/utils/spaceFilters');
@@ -1007,4 +1009,60 @@ test('Phase 06E date-input fixes: Date.UTC 0-99 years, valid/invalid dates, IST 
   );
   assert.match(hookSource, /hasValidRangeDates/);
   assert.match(hookSource, /isValidCommittedCampusDate\(bookingDate\)/);
+});
+
+test('Building and purpose filters serialize cleanly to URLSearchParams and filter spaces', () => {
+  const customFilters = {
+    ...DEFAULT_SPACE_FILTERS,
+    building: 'Technology Wing',
+    purpose: 'Workshop',
+  };
+
+  assert.equal(hasActiveSpaceFilters(customFilters), true);
+  assert.equal(hasActiveSpaceFilters(DEFAULT_SPACE_FILTERS), false);
+
+  const params = buildSearchParamsFromSpaceFilters(customFilters);
+  assert.equal(params.get('building'), 'Technology Wing');
+  assert.equal(params.get('purpose'), 'Workshop');
+
+  const reparsed = parseSpaceFiltersFromSearchParams(params);
+  assert.equal(reparsed.building, 'Technology Wing');
+  assert.equal(reparsed.purpose, 'Workshop');
+
+  const sampleSpaces = [
+    {
+      id: 'lab-1',
+      name: 'Computing Lab 1',
+      code: 'TECH-101',
+      category: 'Laboratories',
+      broadCategory: 'Technical',
+      building: 'Technology Wing',
+      floor: '1st Floor',
+      capacity: 60,
+      facilities: ['Computers', 'Projector'],
+      status: 'Available',
+      description: 'Lab for technical workshops.',
+      permittedActivities: ['Workshop', 'Academic Lecture'],
+    },
+    {
+      id: 'aud-1',
+      name: 'Main Auditorium',
+      code: 'AUD-101',
+      category: 'Auditorium',
+      broadCategory: 'Events',
+      building: 'Academic Block',
+      floor: '2nd Floor',
+      capacity: 220,
+      facilities: ['Audio System', 'Projector'],
+      status: 'Available',
+      description: 'Auditorium for seminars.',
+      permittedActivities: ['Seminar'],
+    },
+  ];
+
+  const matched = filterSpaces(sampleSpaces, customFilters);
+  assert.deepEqual(
+    matched.map((s) => s.id),
+    ['lab-1'],
+  );
 });

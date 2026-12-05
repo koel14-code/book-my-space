@@ -21,13 +21,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-b from-primary to-primary-hover text-white shadow-[0_2px_8px_-2px_rgb(59_130_246/0.55)] hover:brightness-105 hover:shadow-[0_6px_16px_-4px_rgb(59_130_246/0.55)] focus-visible:ring-primary/40 disabled:opacity-55',
+    'bg-cyan-400 text-[#04121F] shadow-[0_2px_12px_-3px_rgb(34_211_238/0.45)] hover:bg-cyan-300 focus-visible:ring-cyan-400/50 disabled:opacity-50',
   secondary:
-    'bg-navy text-white shadow-control hover:bg-navy/92 hover:shadow-sm focus-visible:ring-navy/35 disabled:bg-navy/45',
+    'border border-violet-400/30 bg-violet-500/20 text-violet-100 shadow-control hover:border-violet-400/50 hover:bg-violet-500/30 focus-visible:ring-violet-400/45 disabled:opacity-45',
   outline:
-    'border border-slate-200/95 bg-white text-navy shadow-control hover:border-primary/45 hover:bg-blue-50/55 focus-visible:ring-primary/35 disabled:bg-surface disabled:text-muted',
+    'border border-white/12 bg-[#131D33] text-slate-100 shadow-control hover:border-cyan-400/40 hover:bg-[#192642] focus-visible:ring-cyan-400/40 disabled:bg-[#0D1526] disabled:text-slate-500',
   danger:
-    'bg-danger text-white shadow-control hover:bg-red-600 hover:shadow-sm focus-visible:ring-danger/40 disabled:bg-danger/50',
+    'border border-rose-400/30 bg-rose-500/20 text-rose-200 shadow-control hover:bg-rose-500/30 hover:text-white focus-visible:ring-rose-400/45 disabled:opacity-45',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -37,7 +37,8 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 /**
- * Reusable action button supporting primary, secondary, outline, and danger variants.
+ * Quiet-futuristic action button supporting electric cyan primary, subtle violet secondary,
+ * dark graphite outline, and semantic danger variants.
  */
 export function Button({
   variant = 'primary',
@@ -61,7 +62,7 @@ export function Button({
       aria-busy={isLoading || undefined}
       className={[
         'inline-flex items-center justify-center rounded-control font-semibold whitespace-nowrap transition-all ease-ui',
-        'active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+        'active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060B18]',
         'disabled:cursor-not-allowed disabled:active:scale-100',
         variantClasses[variant],
         sizeClasses[size],

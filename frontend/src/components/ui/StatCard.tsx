@@ -19,29 +19,29 @@ export interface StatCardProps {
 
 const toneClasses: Record<StatCardTone, { icon: string; bar: string }> = {
   navy: {
-    icon: 'bg-navy/5 text-navy ring-navy/15',
-    bar: 'bg-navy',
+    icon: 'bg-violet-500/15 text-violet-300 ring-violet-400/25',
+    bar: 'bg-violet-400/70',
   },
   primary: {
-    icon: 'bg-blue-50 text-primary ring-blue-200/70',
-    bar: 'bg-primary',
+    icon: 'bg-cyan-400/12 text-cyan-300 ring-cyan-400/25',
+    bar: 'bg-cyan-400/80',
   },
   success: {
-    icon: 'bg-green-50 text-success ring-green-200',
-    bar: 'bg-success',
+    icon: 'bg-emerald-400/12 text-emerald-300 ring-emerald-400/25',
+    bar: 'bg-emerald-400/80',
   },
   warning: {
-    icon: 'bg-amber-50 text-amber-700 ring-amber-200',
-    bar: 'bg-warning',
+    icon: 'bg-amber-400/12 text-amber-300 ring-amber-400/25',
+    bar: 'bg-amber-400/80',
   },
   neutral: {
-    icon: 'bg-slate-100 text-muted ring-slate-200',
-    bar: 'bg-slate-400',
+    icon: 'bg-white/[0.06] text-slate-300 ring-white/10',
+    bar: 'bg-slate-500/60',
   },
 };
 
 /**
- * Compact KPI summary card for dashboard metric highlights.
+ * Compact graphite KPI card with thin border and semantic accent indicator.
  */
 export function StatCard({
   label,
@@ -56,7 +56,7 @@ export function StatCard({
   return (
     <div
       className={[
-        'relative overflow-hidden rounded-card border border-border bg-white p-card shadow-card transition-all ease-ui hover:border-primary/25 hover:shadow-card-hover',
+        'relative overflow-hidden rounded-card border border-white/[0.08] bg-[#0D1526] p-card shadow-card transition-all ease-ui hover:border-cyan-400/30 hover:bg-[#111C31]',
         className,
       ]
         .filter(Boolean)
@@ -64,18 +64,18 @@ export function StatCard({
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-0.5 ${styles.bar}`}
+        className={`absolute inset-x-0 top-0 h-px ${styles.bar}`}
       />
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <p className="truncate text-caption font-semibold uppercase tracking-wide text-muted">
+          <p className="truncate text-caption font-semibold uppercase tracking-wider text-slate-400">
             {label}
           </p>
-          <p className="tabular-nums text-2xl font-bold tracking-tight text-navy sm:text-[1.75rem]">
+          <p className="tabular-nums text-2xl font-bold tracking-tight text-slate-50 sm:text-[1.75rem]">
             {value}
           </p>
           {subtitle && (
-            <p className="truncate text-[11px] text-muted">{subtitle}</p>
+            <p className="truncate text-[11px] text-slate-400">{subtitle}</p>
           )}
         </div>
         <span

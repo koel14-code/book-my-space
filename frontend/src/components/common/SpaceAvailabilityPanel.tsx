@@ -220,7 +220,7 @@ export function SpaceAvailabilityPanel({
             value={dateInput}
             onChange={(event) => handlePanelDateChange(event.target.value)}
             onBlur={handlePanelDateBlur}
-            className="h-10 w-full rounded-control border border-border bg-surface px-3 text-caption font-medium text-navy shadow-control focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="h-10 w-full rounded-control border border-white/12 bg-[#091020] px-3 text-caption font-medium text-slate-100 shadow-control focus:border-cyan-400/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
           />
         </div>
       </div>
@@ -346,7 +346,7 @@ export function SpaceAvailabilityPanel({
                             endTime: bookable.endTime,
                           })
                         }
-                        className="flex w-full items-center justify-between gap-2 rounded-control border border-green-200 bg-green-50/60 px-3 py-2 text-left text-caption transition-colors hover:border-primary hover:bg-blue-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="flex w-full items-center justify-between gap-2 rounded-control border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-left text-caption transition-colors hover:border-cyan-400/50 hover:bg-cyan-400/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40"
                       >
                         <span className="inline-flex items-center gap-1.5 font-medium text-navy">
                           <Clock

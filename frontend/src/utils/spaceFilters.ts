@@ -22,6 +22,8 @@ export const DEFAULT_SPACE_FILTERS: SpaceFilters = {
   availability: 'All',
   minCapacity: 0,
   facilities: [],
+  building: '',
+  purpose: '',
   slotDate: '',
   slotStartTime: '',
   slotEndTime: '',
@@ -119,6 +121,9 @@ export function parseSpaceFiltersFromSearchParams(
     }
   }
 
+  const building = (searchParams.get('building') ?? '').trim();
+  const purpose = (searchParams.get('purpose') ?? '').trim();
+
   const rawDate = (searchParams.get('date') ?? '').trim();
   const slotDate = isValidCommittedCampusDate(rawDate) ? rawDate : '';
 
@@ -137,6 +142,8 @@ export function parseSpaceFiltersFromSearchParams(
     availability,
     minCapacity,
     facilities,
+    building,
+    purpose,
     slotDate,
     slotStartTime,
     slotEndTime,
@@ -172,6 +179,16 @@ export function buildSearchParamsFromSpaceFilters(
     if (facility.trim()) {
       params.append('facility', facility.trim());
     }
+  }
+
+  const trimmedBuilding = filters.building.trim();
+  if (trimmedBuilding) {
+    params.set('building', trimmedBuilding);
+  }
+
+  const trimmedPurpose = filters.purpose.trim();
+  if (trimmedPurpose) {
+    params.set('purpose', trimmedPurpose);
   }
 
   if (isValidCommittedCampusDate(filters.slotDate)) {
@@ -212,6 +229,13 @@ export function buildSpacesSearchPath(options: {
   broadCategory?: BroadCategoryName;
   categories?: DiscoveryCategoryName[];
   availability?: AvailabilityFilter;
+  minCapacity?: number;
+  facilities?: string[];
+  building?: string;
+  purpose?: string;
+  slotDate?: string;
+  slotStartTime?: string;
+  slotEndTime?: string;
 }): string {
   const categories = options.broadCategory
     ? [...BROAD_TO_DISCOVERY_CATEGORIES[options.broadCategory]]
@@ -221,11 +245,13 @@ export function buildSpacesSearchPath(options: {
     query: options.query?.trim() ?? '',
     categories,
     availability: options.availability ?? 'All',
-    minCapacity: 0,
-    facilities: [],
-    slotDate: '',
-    slotStartTime: '',
-    slotEndTime: '',
+    minCapacity: options.minCapacity ?? 0,
+    facilities: options.facilities ?? [],
+    building: options.building?.trim() ?? '',
+    purpose: options.purpose?.trim() ?? '',
+    slotDate: options.slotDate?.trim() ?? '',
+    slotStartTime: options.slotStartTime?.trim() ?? '',
+    slotEndTime: options.slotEndTime?.trim() ?? '',
   });
 
   const serialized = params.toString();
@@ -252,6 +278,8 @@ export function hasActiveSpaceFilters(filters: SpaceFilters): boolean {
     filters.availability !== 'All' ||
     filters.minCapacity > 0 ||
     filters.facilities.length > 0 ||
+    filters.building.trim().length > 0 ||
+    filters.purpose.trim().length > 0 ||
     filters.slotDate.trim().length > 0 ||
     filters.slotStartTime.trim().length > 0 ||
     filters.slotEndTime.trim().length > 0
@@ -326,6 +354,25 @@ export function filterSpaces(
         lowerFacilities.includes(required.toLowerCase()),
       );
       if (!hasAllFacilities) return false;
+    }
+
+    const normalizedBuilding = filters.building.trim().toLowerCase();
+    if (
+      normalizedBuilding &&
+      space.building.toLowerCase() !== normalizedBuilding
+    ) {
+      return false;
+    }
+
+    const normalizedPurpose = filters.purpose.trim().toLowerCase();
+    if (normalizedPurpose) {
+      const matchesActivity = space.permittedActivities.some((activity) =>
+        activity.toLowerCase().includes(normalizedPurpose),
+      );
+      const matchesMeta =
+        space.category.toLowerCase().includes(normalizedPurpose) ||
+        space.description.toLowerCase().includes(normalizedPurpose);
+      if (!matchesActivity && !matchesMeta) return false;
     }
 
     return true;

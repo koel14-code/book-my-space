@@ -210,14 +210,14 @@ export function SpaceWeeklyCalendar({
       {/* Header & Week Navigation */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-blue-50 text-primary ring-1 ring-blue-100">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
             <Calendar className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <h2 className="text-section-title font-semibold text-navy">
+            <h2 className="font-display text-section-title font-semibold text-slate-50">
               Weekly Availability Calendar
             </h2>
-            <p className="text-caption text-muted">
+            <p className="text-caption text-slate-400">
               Monday – Sunday ({weekRange.rangeLabel}) · Asia/Kolkata (IST)
             </p>
           </div>
@@ -388,27 +388,27 @@ export function SpaceWeeklyCalendar({
                         key={day.dateStr}
                         scope="col"
                         className={[
-                          'border-l border-border/80 px-2 py-2 text-center align-top transition-colors',
+                          'border-l border-white/[0.07] px-2 py-2 text-center align-top transition-colors',
                           day.isToday
-                            ? 'bg-blue-50/90 text-navy ring-1 ring-inset ring-primary/30'
+                            ? 'bg-cyan-400/10 text-slate-50 ring-1 ring-inset ring-cyan-400/35'
                             : isSelected
-                              ? 'bg-slate-100/80 text-navy'
-                              : 'text-navy',
+                              ? 'bg-white/[0.05] text-slate-100'
+                              : 'text-slate-200',
                         ].join(' ')}
                       >
                         <button
                           type="button"
                           onClick={() => onSelectDate(day.dateStr)}
-                          className="flex w-full flex-col items-center gap-0.5 rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                          className="flex w-full flex-col items-center gap-0.5 rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40"
                         >
-                          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                             {day.weekdayShort}
                           </span>
-                          <span className="text-body font-bold text-navy">
+                          <span className="text-body font-bold text-slate-100">
                             {day.dayOfMonth} {day.monthShort}
                           </span>
                           {day.isToday && (
-                            <span className="mt-0.5 rounded-pill bg-primary px-2 py-0.5 text-[10px] font-semibold text-white">
+                            <span className="mt-0.5 rounded-pill bg-cyan-400 px-2 py-0.5 text-[10px] font-bold text-[#04121F]">
                               Today
                             </span>
                           )}
@@ -455,7 +455,7 @@ export function SpaceWeeklyCalendar({
                                 }
                                 title={`Book ${cell.bookingDate} ${cell.startTime}–${cell.endTime} IST`}
                                 aria-label={`Select available slot ${cell.bookingDate} ${cell.startTime} to ${cell.endTime} IST`}
-                                className="flex h-8 w-full items-center justify-center rounded-md border border-green-200 bg-green-50/80 text-[11px] font-semibold text-success transition-all hover:scale-[1.03] hover:border-primary hover:bg-blue-50 hover:text-primary hover:shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                                className="flex h-8 w-full items-center justify-center rounded-md border border-emerald-400/30 bg-emerald-400/10 text-[11px] font-semibold text-emerald-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-400/15 hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40"
                               >
                                 Open
                               </button>
@@ -581,17 +581,17 @@ export function SpaceWeeklyCalendar({
                     onClick={() => onSelectDate(day.dateStr)}
                     className={[
                       'flex flex-col items-center gap-0.5 rounded-control border px-1.5 py-2 text-center transition-colors',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40',
                       isSelected
-                        ? 'border-primary bg-primary text-white shadow-control'
+                        ? 'border-cyan-400 bg-cyan-400 text-[#04121F] shadow-control'
                         : day.isToday
-                          ? 'border-primary/50 bg-blue-50 text-navy hover:bg-blue-100/70'
-                          : 'border-border bg-white text-navy hover:border-primary/40',
+                          ? 'border-cyan-400/45 bg-cyan-400/10 text-slate-100 hover:bg-cyan-400/15'
+                          : 'border-white/[0.08] bg-[#091020] text-slate-200 hover:border-cyan-400/35',
                     ].join(' ')}
                   >
                     <span
                       className={`text-[10px] font-semibold uppercase ${
-                        isSelected ? 'text-blue-100' : 'text-muted'
+                        isSelected ? 'text-[#04121F]/80' : 'text-slate-400'
                       }`}
                     >
                       {day.weekdayShort}
@@ -603,10 +603,10 @@ export function SpaceWeeklyCalendar({
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
                           isSelected
-                            ? 'bg-white'
+                            ? 'bg-[#04121F]'
                             : (summary?.maintenance ?? 0) > 0
-                              ? 'bg-purple-600'
-                              : 'bg-warning'
+                              ? 'bg-violet-400'
+                              : 'bg-amber-400'
                         }`}
                         aria-hidden="true"
                       />
